@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
         { source: "/hu", destination: "/comic/hu.html" },
         { source: "/preview", destination: "/comic/index.html" },
         { source: "/preview/hu", destination: "/comic/hu.html" },
+        { source: "/doomed", destination: "/comic/doomed.html" },
       ],
     };
   },
@@ -15,6 +16,10 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/preview/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/doomed",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];
