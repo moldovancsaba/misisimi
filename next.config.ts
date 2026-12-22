@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
         { source: "/doomed", destination: "/comic/doomed.html" },
       { source: "/pricing", destination: "/pricing.html" },
         { source: "/brand/social-preview-doomed.jpg", destination: "/api/doomed-social" },
+      { source: "/brand/social-preview-pricing.jpg", destination: "/api/pricing-social" },
       ],
     };
   },
