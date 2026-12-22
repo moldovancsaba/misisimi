@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 442 122">
-<title>MisiSimi</title>
+<title>misisimi</title>
 <defs>
-<path id="m" d="M0 72V0H21L31 28 43 0H63V72H43V37L31 61 19 37V72Z"/>
-<path id="i" d="M0 0H21V72H0Z"/>
-<path id="s" d="M54 0L50 18H20V25L48 33 54 41V62L44 72H0L4 54H34V47L6 39 0 31V10L10 0Z"/>
+<path id="m" d="M0 72V21H16V26Q28 14 39 25Q63 10 63 36V72H46V41Q46 33 40 39V72H23V41Q23 33 17 39V72Z"/>
+<path id="i" d="M1 72V21H20V72Z M1 9a10 10 0 1 1 20 0a10 10 0 1 1-20 0"/>
+<path id="s" d="M52 22L49 36Q20 31 22 38Q55 39 53 56Q53 79 1 71L4 56Q34 62 32 55Q1 54 2 38Q3 15 52 22Z"/>
 <g id="letters">
 <use xlink:href="#m"/><use xlink:href="#i" x="68"/><use xlink:href="#s" x="94"/><use xlink:href="#i" x="153"/>
 <use xlink:href="#s" x="215"/><use xlink:href="#i" x="274"/><use xlink:href="#m" x="300"/><use xlink:href="#i" x="368"/>
@@ -17,6 +17,6 @@
 <g stroke="none" fill="#ffda20"><use xlink:href="#m"/><use xlink:href="#i" x="68"/><use xlink:href="#s" x="94"/><use xlink:href="#i" x="153"/></g><g stroke="none" fill="#bc68ff"><use xlink:href="#s" x="215"/><use xlink:href="#i" x="274"/><use xlink:href="#m" x="300"/><use xlink:href="#i" x="368"/></g>
 <use xlink:href="#letters" fill="none" stroke="#fff9dc" stroke-width="1.6"/>
 </g>
-<g transform="translate(24 0)"><use xlink:href="#bolt" stroke="#100e18" stroke-width="9" stroke-linejoin="round" fill="#ff3828"/>
+<g transform="translate(90 0) scale(.7 1)"><use xlink:href="#bolt" stroke="#100e18" stroke-width="9" stroke-linejoin="round" fill="#ff3828"/>
 <path d="M201 14L176 58 208 14Z" fill="#fff5c3"/>
 </g></svg>

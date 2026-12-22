@@ -65,3 +65,25 @@ input[type=range]{accent-color:#c92e22;cursor:pointer;height:44px;padding:0;marg
 dialog h3{overflow-wrap:anywhere;hyphens:auto}
 @media(min-width:951px){.case span{padding:1vw;font-size:1.64vw}}
 @media(max-width:720px){.case span{font-size:4.5vw;padding:2vw}dialog{padding:20px}dialog h3{font-size:26px}}
+#work h2{margin-bottom:8px}
+.intro{margin:0 0 24px}
+.speech{background:white;border:2px solid;border-radius:20px;padding:10px 14px;width:92%;margin:12px 0;line-height:1.35;font-size:16px}
+.speech b{font:21px B;margin-right:5px;color:#7424aa}
+.misi{margin-left:auto;background:#fff2ad}
+.misi b{color:#982315}
+dialog h4{font:26px B;margin:22px 0 0}
+dialog p{margin:6px 0 16px;font-size:16px}
+dialog strong{font-size:15px;display:block}
+dialog button{position:sticky;top:0;background:var(--paper);border:2px solid;border-radius:50%;width:36px;height:36px;line-height:26px}
+#work{max-width:1100px;margin:auto;border:0}
+#services{border-top:4px solid}
+.chapter{margin-top:42px}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 18px}
+figure{margin:0;background:white;border:3px solid;box-shadow:4px 4px var(--ink)}
+.scene{aspect-ratio:1;background-size:200% 300%;border-bottom:3px solid}
+figcaption{padding:16px;font-weight:bold}
+figcaption b{font:23px B;margin-right:6px;color:#752298}
+figcaption.misi b{color:#982315}
+summary{font-weight:bold;cursor:pointer;padding:12px;background:var(--gold);border:2px solid}
+details strong{display:block;font-size:15px}
+@media(max-width:650px){.frames{grid-template-columns:1fr}.chapter h3{font-size:28px}.chapter{margin-top:30px}}

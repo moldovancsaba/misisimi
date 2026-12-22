@@ -2,36 +2,59 @@ const hu=document.documentElement.lang==='hu'
 const t=(en,magyar)=>hu?magyar:en
 const cases=[
  [
-  t('Sovereign coding & content delivery systems','Szuverén fejlesztés és tartalomátadás'),
-  t('Your team decides where its code and creative work run. We built a coding assistant and media studio that run on a Mac. Sensitive work stays on your machine, and you choose which jobs to send to external services. That puts you in control of how you build software and deliver content.',
-    'A csapatotok dönti el, hol futnak a fejlesztési és tartalomkészítési feladatok. Macen működő AI fejlesztőasszisztenst és médiastúdiót építettünk. Az érzékeny anyagok a saját gépen maradnak, és ti választjátok ki, mely munkákat bízzátok külső szolgáltatóra.'),
-  t('Share of work completed on your own infrastructure','A saját infrastruktúrán elvégzett munka aránya')
+  t('Csaba pulls the plug!','Csaba kihúzza a dugót!'),
+  t('We built an AI coding assistant and media studio that run on your own Mac. Your team controls the source code, the creative files and which services get access when it’s time to deliver.',
+    'A saját Maceteken futó AI fejlesztőasszisztenst és médiastúdiót építettünk. A forráskód és a kreatív anyagok nálatok maradnak. Ti döntitek el, melyik külső szolgáltatás mihez férhet hozzá a közzétételkor.'),
+  t('Share of work completed on your own infrastructure','A saját gépeken elvégzett munka aránya')
  ],
  [
-  t('From “we should” to “we did”','„Jó lenne” helyett „kész”'),
-  t('A meeting ends with a good decision. A week later, everyone thinks someone else took care of it. We built a shared workspace where the team can ask an AI assistant for help, agree on the next step, name an owner and follow the work through to completion.',
-    'A megbeszélésen megszületik a döntés. Egy hét múlva kiderül, hogy mindenki másra várt. Olyan közös felületet építettünk, ahol a csapat az AI-asszisztens segítségével tisztázhatja a következő lépést, kijelölheti a felelőst, és a befejezésig követheti a munkát.'),
+  t('The curse of “next week”','A „majd jövő héten” átka'),
+  t('We put an AI assistant and a shared project board right where the team makes decisions. Pick the next move, give it an owner and follow it through without digging back through a week of messages.',
+    'A közös beszélgetés mellé AI-asszisztenst és projekttáblát építettünk. A döntés pillanatában rögzíthetitek a következő lépést, a felelőst és a határidőt. Egy hét múlva is látjátok, hol tart az ügy.'),
   t('Time from decision to delivery','A döntéstől a megvalósításig eltelt idő')
  ],
  [
-  t('Turn data into business value','Üzleti érték az adatokból'),
-  t('Which sponsorships deserve another year of investment? We brought event data, link clicks and AI analysis of photos together in one view. Teams can compare what each campaign delivered, show partners the evidence and decide where to spend next.',
-    'Melyik szponzorációt érdemes jövőre is finanszírozni? Egy felületen kapcsoltuk össze a rendezvények adatait, az átkattintásokat és a fotók AI-elemzését. A csapat összevetheti a kampányok eredményeit, bemutathatja azokat a partnereknek, és eldöntheti, mire költsön legközelebb.'),
-  t('Cost per audience interaction across campaigns','Egy közönséginterakció költsége kampányonként')
+  t('Who stole the spotlight?','Ki vitte el a show-t?'),
+  t('We combined AI analysis of event photos with audience and click data. A sponsorship team can see which placements got exposure, which campaigns drew a response and where to put the next million forints.',
+    'A rendezvényfotók AI-elemzését összekötöttük a közönségadatokkal és az átkattintásokkal. A csapat így látja, melyik szponzor hol látszott, mire reagált a közönség, és hová érdemes tenni a következő egymillió forintot.'),
+  t('Cost per audience interaction across campaigns','Egy közönségreakcióra jutó költség kampányonként')
  ],
  [
-  t('Turn lost into found','Ami elveszett, megkerül'),
-  t('A useful discovery gets buried in a research file. The next person starts from scratch. We built a system that collects findings from research tools and organizes them by subject in separate collections. Teams can find and reuse what they already know.',
-    'Egy értékes találat elvész a kutatási anyagok között, a következő kolléga pedig elölről kezdi a keresést. Rendszerünk összegyűjti a kutatóeszközök találatait, és témák szerint külön gyűjteményekbe rendezi őket. Így a csapat újra felhasználhatja a már megszerzett tudást.'),
-  t('Time to find a previously researched item','Egy korábbi találat visszakereséséhez szükséges idő')
+  t('Raiders of the lost file','Az elveszett fájl nyomában'),
+  t('We built a system that collects findings from research tools and sorts them into dedicated collections. The next person looking for a lead can pick up where the last one stopped.',
+    'Rendszerünk összegyűjti a kutatóeszközök találatait, és külön gyűjteményekbe rendezi őket. Aki legközelebb egy ígéretes nyomot keres, ott folytathatja, ahol a kollégája abbahagyta.'),
+  t('Time to find a previous discovery','Egy korábbi találat visszakereséséhez szükséges idő')
  ],
  [
-  t('Systematic semantic analysis','Szisztematikus szemantikai elemzés'),
-  t('Is a post endorsing a hateful statement or quoting it to challenge it? We built a system that assesses each post in context before seeing an earlier classification. It compares the two judgments and shows reviewers the exact passages behind its assessment, so they can investigate disagreements.',
-    'Egy bejegyzés egyetért egy gyűlöletkeltő állítással, vagy éppen azért idézi, hogy vitassa? Rendszerünk a korábbi besorolás ismerete nélkül, a szövegkörnyezet alapján értékeli a bejegyzést. Ezután összeveti a két eredményt, és pontos idézetekkel segíti az eltérések kivizsgálását.'),
+  t('The case of the missing context','Az eltűnt szövegkörnyezet esete'),
+  t('We built a system that applies the same set of questions to every post, looking at meaning and context before it sees an earlier verdict. It compares both readings and shows investigators the passages that explain each disagreement.',
+    'Rendszerünk minden bejegyzést azonos szempontok szerint, a jelentés és a szövegkörnyezet alapján elemez. Csak ezután látja a korábbi besorolást. Összeveti a két értelmezést, és idézetekkel segít kivizsgálni az eltéréseket.'),
   t('Agreement with expert judgments by category','Egyezés a szakértői értékeléssel kategóriánként')
- ]
+ ],
+ [t('Ignition!','Gyújtás!')]
 ]
+const lines=[
+ ['Csaba',t('No internet. No rocket. My lightning bolt gets the big screen tonight!','Nincs net, nincs rakéta. Ma este az én villámomé az óriáskivetítő!')],
+ ['Misi',t('You unplugged the router, Csaba. The code and the animation are both running on my laptop.','Csaba, a routert húztad ki. A kód is, az animáció is a gépemen fut.')],
+ ['Csaba',t('Fine. I’ll reconnect it. Let’s put that down for… next week.','Jó, majd visszadugom. Írjuk be… jövő hétre.')],
+ ['Misi',t('Check the team board. You volunteered to run the live test. In two minutes. Here’s your cable.','Nézd meg a közös táblát. Te vállaltad az élő tesztet. Két perc múlva. Tessék, itt a kábeled.')],
+ ['Csaba',t('Behold! My bolt, sixty feet tall. Everyone saw it. Why even test the rocket?','Íme! Húsz méter magas villám. Mindenki látta. Minek még a rakétát is tesztelni?')],
+ ['Misi',t('Because look what happens when the rocket goes up. They’re signing up for the junior league!','Mert nézd, mi történik, amikor felszáll a rakéta! Sorra jelentkeznek az utánpótlásbajnokságra!')],
+ ['Misi',t('We need the full animation for half-time. Please tell me the original isn’t somewhere in here.','A szünetre kell a teljes animáció. Csak azt ne mondd, hogy itt van valahol az eredeti!')],
+ ['Csaba',t('Red. Rocket. Cleared for stadium use. Found it! Nobody buries my competition but me.','Piros. Rakéta. Stadionban vetíthető. Megvan! A riválisomat csak én tüntethetem el.')],
+ ['Csaba',t('Wait! The sponsor’s message says “DO NOT SHOW THE ROCKET.” Stop the launch!','Várj! A szponzor azt írta, hogy „NE VETÍTSÉTEK LE A RAKÉTÁT”. Kilövést leállítani!')],
+ ['Misi',t('That’s the old instruction they quoted. Read the reply below it. “New cut approved. Go ahead.”','Ez a régi utasítás, amit idéztek. Alatta a válasz. „Az új változatot jóváhagytuk. Mehet.”')],
+ ['Misi',t('Ten seconds. You know, the rocket still needs a spark.','Tíz másodperc. Tudod, a rakétának még kellene egy szikra.')],
+ ['Csaba',t('Good thing you know a guy with a sixty-foot lightning bolt.','Még szerencse, hogy ismersz valakit, akinek van egy húszméteres villáma.')]
+]
+const chapters=cases.map(([title,body,metric],i)=>`
+<article class="chapter">
+<h3>0${i+1} / ${title}</h3>
+<div class="frames">${lines.slice(i*2,i*2+2).map(([who,line],j)=>`
+<figure><div class="scene" style="background-image:url(/comic/${i<3?'first':'second'}.webp);background-position:${j*100}% ${i%3*50}%"></div>
+<figcaption class="${who.toLowerCase()}"><b>${who}</b> ${line}</figcaption></figure>`).join('')}</div>
+${body?`<details><summary>${t('Behind the panels','A képregény mögött')} · ${t(['Sovereign coding & content delivery','Workflow design','Data analysis','Knowledge discovery','Systematic semantic analysis'][i],['Szuverén fejlesztés és tartalomátadás','Munkafolyamatok tervezése','Adatelemzés','Tudásfeltárás','Szisztematikus szemantikai elemzés'][i])}</summary><p>${body}</p><strong>${t('What to measure — ','Javasolt mérőszám — ')}${metric}</strong></details>`:`<a class="btn" href="#services">${t('Your turn','Most ti jöttök')} ↓</a>`}
+</article>`).join('')
 const work=t('Case studies','Esettanulmányok'), services=t('How it works','Hogyan dolgozunk'), value=t('Value calculator','Kalkulátor'), talk=t('Let’s talk','Beszéljünk')
 const steps=hu?[
 ['01. Felmérés','Fix díjért feltérképezünk egy folyamatot, felmérjük a ráfordítást, és kiszámoljuk a várható megtérülést. Ha egy egyszerűbb digitális megoldás elég, azt javasoljuk.'],
@@ -42,14 +65,15 @@ const steps=hu?[
 ['03. Keep it running','You get the operating guide at handover. Optional monthly support covers monitoring, fixes and a review of actual results against your starting numbers.']]
 const live=location.pathname.startsWith('/preview')
 document.body.innerHTML=`
-<header><a class="logo" href="#"><img src="/comic/misisimi.svg" alt="MisiSimi"></a>
+<header><a class="logo" href="#"><img src="/comic/misisimi.svg?v=7" alt="misisimi"></a>
 <nav><a href="#work">${work}</a><a href="#services">${services}</a><a href="#value">${value}</a></nav>
 <div class="row"><a href="${live?t('/preview/hu','/preview'):t('hu.html','index.html')}">${t('HU','EN')}</a><a class="btn" href="#contact">${talk} <em>↗</em></a></div></header>
 <main><div class="hero"><small>${t('AI consulting & automation','AI-tanácsadás és automatizálás')}</small>
 <h1>${t('Less busywork.','Kevesebb admin.')}<span>${t('More business.','Több üzlet.')}</span></h1>
 <p>${t('We find the repetitive work slowing your team down, calculate what it costs, then build AI systems to take it off their hands.','Felmérjük, mely ismétlődő feladatok lassítják a csapatot, kiszámoljuk a költségüket, majd AI-rendszert építünk az automatizálásukra.')}</p>
-<div class="actions"><a class="btn" href="#contact">${t('Talk to us','Beszéljünk')} <em>→</em></a><a class="link" href="#work">${t('See our work','Munkáink')} ↓</a></div><div class="art"><small>Misi · ${t('The Hero','A hős')}</small><small>Simi · ${t('The Villain','A főgonosz')}</small></div></div>
-<section id="work"><h2>${t('AI in action','AI a gyakorlatban')}</h2><div class="grid">${cases.map(([name],i)=>`<button class="case"><i></i><b>#0${i+1}</b><span>${name}</span></button>`).join('')}</div></section>
+<div class="actions"><a class="btn" href="#contact">${t('Talk to us','Beszéljünk')} <em>→</em></a><a class="link" href="#work">${t('See our work','Munkáink')} ↓</a></div><div class="art"><small>Misi · ${t('The Hero','A hős')}</small><small>Csaba · ${t('The Villain','A főgonosz')}</small></div></div>
+<section id="work"><h2>${t('Misi vs. Csaba','Misi kontra Csaba')}</h2>
+<p class="intro">${t('Five real projects. One fictional showdown. Half-time is minutes away, and two rivals want the same stadium screen. Which ad will get kids to join the league?','Öt valódi projekt, egy kitalált párbaj. Percek múlva félidő. Két rivális, egyetlen óriáskivetítő. Melyik reklám hoz több jelentkezőt az utánpótlásbajnokságra?')}</p>${chapters}</section>
 <section id="services"><h2>${services}</h2><div class="steps">${steps.map(([name,body])=>`<article><h3>${name}</h3>${body}</article>`).join('')}</div></section>
 <section id="value"><h2>${t('What’s your time worth?','Mennyit ér az időtök?')}</h2>
 <p>${t('Try one weekly task, like compiling sales reports. Change the example figures to match your team.','Válasszatok egy heti feladatot, például az értékesítési riport összeállítását. Írjátok át a példa számait a saját adataitokra.')}</p>
@@ -58,17 +82,8 @@ document.body.innerHTML=`
 <footer id="contact"><h2>${t('Bring us one bottleneck','Mi lassítja a csapatot?')}</h2>
 <p>${t('Our approach is designed for companies of more than 10 people and over HUF 500 million in annual revenue. Smaller teams with high-volume work are welcome too.','Elsősorban 10 főnél nagyobb, évi 500 millió Ft feletti árbevételű cégeknek ajánljuk a szolgáltatást. Sok ismétlődő feladattal kisebb csapatok is kereshetnek.')}</p>
 <p>${t('Tell us what repeats, how often and which tools you use. We’ll suggest what to measure first.','Írjátok meg, mi ismétlődik, milyen gyakran és milyen eszközökkel dolgoztok. Javaslunk egy első mérési pontot.')}</p>
-<a href="mailto:hello@misisimi.com">hello@misisimi.com <em>↗</em></a><p>Gohér Mihály & Moldován Csaba · MisiSimi</p></footer>
-<dialog aria-labelledby="title"><button aria-label="${t('Close','Bezárás')}">×</button><h3 id="title"></h3><p></p><strong></strong></dialog>`
-const modal=document.querySelector('dialog')
-document.querySelectorAll('.case').forEach((el,i)=>el.onclick=()=>{
- const [title,body,metric]=cases[i]
- modal.querySelector('h3').textContent=title
- modal.querySelector('p').textContent=body
- modal.querySelector('strong').textContent=t('What to measure — ','Javasolt mérőszám — ')+metric
- modal.showModal()
-})
-modal.querySelector('button').onclick=()=>modal.close()
+<a href="mailto:hello@misisimi.com">hello@misisimi.com <em>↗</em></a><p>Gohér Mihály & Moldován Csaba · misisimi</p></footer>
+`
 const inputs=[...document.querySelectorAll('input')]
 function update(){
  const [hours,cost,share]=inputs.map(i=>i.valueAsNumber)
