@@ -59,3 +59,9 @@ input[type=range]{accent-color:#c92e22;cursor:pointer;height:44px;padding:0;marg
 @media(max-width:370px){header .btn{font-size:16px;padding:8px}header em{display:none}.actions{gap:10px}.art small{font-size:4vw}#value output{font-size:28px;overflow-wrap:anywhere}}
 @media(max-width:380px){.case{min-width:0;font-size:16px}.case span{padding:6px;overflow-wrap:anywhere}}
 @media(max-width:950px){.case:last-child{grid-column:span 2}.case:last-child i{aspect-ratio:1.82}}
+.case{min-width:0}
+.case span{line-height:1.08;text-wrap:balance;overflow-wrap:anywhere;hyphens:auto}
+.case span:after{display:none}
+dialog h3{overflow-wrap:anywhere;hyphens:auto}
+@media(min-width:951px){.case span{padding:1vw;font-size:1.64vw}}
+@media(max-width:720px){.case span{font-size:4.5vw;padding:2vw}dialog{padding:20px}dialog h3{font-size:26px}}

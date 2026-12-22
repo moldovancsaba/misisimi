@@ -1,11 +1,36 @@
 const hu=document.documentElement.lang==='hu'
 const t=(en,magyar)=>hu?magyar:en
 const cases=[
-[t('Private coding','Privát fejlesztés'),t('How can developers use AI on confidential code? We built a Mac app that runs private tasks on a local model. Developers can delegate larger jobs to remote computing services separately.','Hogyan használhatunk AI-t bizalmas kódhoz? A Macre készült alkalmazásunk helyben futtatja a privát feladatokat. A fejlesztő külön dönthet arról, mely nagyobb munkákat bízza távoli gépekre.'),t('Time to complete a reviewed change','Ellenőrzött módosítás átfutási ideje')],
-[t('Chat to tasks','Chatből feladat'),t('Decisions disappeared in chat. We put an AI assistant, projects and tasks in one private workspace. Teammates can ask the assistant a question, then record the decision with an owner and due date.','A döntések elvesztek az üzenetek között. Egy privát munkafelületre hoztuk az AI-asszisztenst, a projekteket és a feladatokat. A csapat a beszélgetés mellett rögzítheti a döntést, a felelőst és a határidőt.'),t('Decisions still missing an owner after a day','Egy nap után is felelős nélkül maradt döntések száma')],
-[t('Event reports','Eseményriportok'),t('A corrected event photo could leave a sponsor report out of date. Our system links AI findings to each photo and recalculates the report when a photo changes or is removed.','Egy javított fotó miatt a szponzori riport elavulhatott. Rendszerünk képenként tárolja az AI elemzését, majd módosítás vagy törlés után újraszámolja a riport adatait.'),t('Staff time per corrected report','Egy riport javítására fordított munkaidő')],
-[t('Catalog control','Katalóguskezelés'),t('Running several catalogs meant repeating setup work while keeping records separate. We built a shared admin console with reusable industry settings. Each catalog has its own database and accepts research from an external service.','Több katalógusnál ismétlődtek a beállítások, az adatokat viszont külön kellett tartani. Közös kezelőfelületet építettünk újrahasználható iparági beállításokkal. Minden katalógus saját adatbázisba fogadja a külső kutatási eredményeket.'),t('Hours to launch a new catalog','Új katalógus indításához szükséges munkaórák')],
-[t('Flag review','Jelzések vizsgálata'),t('Investigators needed a second opinion on posts flagged for antisemitism. A local model assesses each post without seeing the original flag. The system compares the results and returns a report with supporting quotes for human investigation.','A vizsgálóknak független vélemény kellett az antiszemitizmus miatt megjelölt bejegyzésekről. A helyi modell az eredeti jelzés ismerete nélkül értékel. A rendszer összeveti az eredményeket, és idézetekkel segíti az emberi vizsgálatot.'),t('Disagreements confirmed by investigators','A vizsgálók által megerősített eltérések száma')]
+ [
+  t('Sovereign coding & content delivery systems','Szuverén fejlesztés és tartalomátadás'),
+  t('Your team decides where its code and creative work run. We built a coding assistant and media studio that run on a Mac. Sensitive work stays on your machine, and you choose which jobs to send to external services. That puts you in control of how you build software and deliver content.',
+    'A csapatotok dönti el, hol futnak a fejlesztési és tartalomkészítési feladatok. Macen működő AI fejlesztőasszisztenst és médiastúdiót építettünk. Az érzékeny anyagok a saját gépen maradnak, és ti választjátok ki, mely munkákat bízzátok külső szolgáltatóra.'),
+  t('Share of work completed on your own infrastructure','A saját infrastruktúrán elvégzett munka aránya')
+ ],
+ [
+  t('From “we should” to “we did”','„Jó lenne” helyett „kész”'),
+  t('A meeting ends with a good decision. A week later, everyone thinks someone else took care of it. We built a shared workspace where the team can ask an AI assistant for help, agree on the next step, name an owner and follow the work through to completion.',
+    'A megbeszélésen megszületik a döntés. Egy hét múlva kiderül, hogy mindenki másra várt. Olyan közös felületet építettünk, ahol a csapat az AI-asszisztens segítségével tisztázhatja a következő lépést, kijelölheti a felelőst, és a befejezésig követheti a munkát.'),
+  t('Time from decision to delivery','A döntéstől a megvalósításig eltelt idő')
+ ],
+ [
+  t('Turn data into business value','Üzleti érték az adatokból'),
+  t('Which sponsorships deserve another year of investment? We brought event data, link clicks and AI analysis of photos together in one view. Teams can compare what each campaign delivered, show partners the evidence and decide where to spend next.',
+    'Melyik szponzorációt érdemes jövőre is finanszírozni? Egy felületen kapcsoltuk össze a rendezvények adatait, az átkattintásokat és a fotók AI-elemzését. A csapat összevetheti a kampányok eredményeit, bemutathatja azokat a partnereknek, és eldöntheti, mire költsön legközelebb.'),
+  t('Cost per audience interaction across campaigns','Egy közönséginterakció költsége kampányonként')
+ ],
+ [
+  t('Turn lost into found','Ami elveszett, megkerül'),
+  t('A useful discovery gets buried in a research file. The next person starts from scratch. We built a system that collects findings from research tools and organizes them by subject in separate collections. Teams can find and reuse what they already know.',
+    'Egy értékes találat elvész a kutatási anyagok között, a következő kolléga pedig elölről kezdi a keresést. Rendszerünk összegyűjti a kutatóeszközök találatait, és témák szerint külön gyűjteményekbe rendezi őket. Így a csapat újra felhasználhatja a már megszerzett tudást.'),
+  t('Time to find a previously researched item','Egy korábbi találat visszakereséséhez szükséges idő')
+ ],
+ [
+  t('Systematic semantic analysis','Szisztematikus szemantikai elemzés'),
+  t('Is a post endorsing a hateful statement or quoting it to challenge it? We built a system that assesses each post in context before seeing an earlier classification. It compares the two judgments and shows reviewers the exact passages behind its assessment, so they can investigate disagreements.',
+    'Egy bejegyzés egyetért egy gyűlöletkeltő állítással, vagy éppen azért idézi, hogy vitassa? Rendszerünk a korábbi besorolás ismerete nélkül, a szövegkörnyezet alapján értékeli a bejegyzést. Ezután összeveti a két eredményt, és pontos idézetekkel segíti az eltérések kivizsgálását.'),
+  t('Agreement with expert judgments by category','Egyezés a szakértői értékeléssel kategóriánként')
+ ]
 ]
 const work=t('Case studies','Esettanulmányok'), services=t('How it works','Hogyan dolgozunk'), value=t('Value calculator','Kalkulátor'), talk=t('Let’s talk','Beszéljünk')
 const steps=hu?[
