@@ -12,6 +12,24 @@ import { readFileSync, writeFileSync } from 'node:fs';
 //    itself (both languages), so /pricing is reachable from the comic.
 // 3. FAQ dialog: the Close button overlapped the "Straight answers."
 //    heading; the heading now keeps clear of it.
+// 4. Layout and wording fixes reported by Csaba (2026-12-22):
+//    a. Hungarian section labels are page numbers, not issue numbers
+//       (one webpage = one issue; a section inside it = one page), so
+//       the four HU story labels read "#0X. oldal", not "#0X. szám".
+//       The cover stamp (issueStamp) stays "szám": that one IS the
+//       issue number of the whole comic.
+//    b. The HU story-4 heading "A kristálygömb" is a single long word
+//       that overflowed its paper box at the EN heading size; HU
+//       headings get a smaller size so the word fits the box.
+//    c. Speech-bubble tails now inherit the bubble's own background.
+//       Csaba's back-cover bubble is pale lavender while its tail
+//       stayed paper-cream, so the tail looked like a stray sticker
+//       stuck on the border; Misi's bubble matched and looked right.
+//    d. Portrait phones: the payoff numbers sit too close under the
+//       slanted black band at the top of the result band and the
+//       band cuts into the first digit (seen on Csaba's phone in the
+//       DOOMED edition). The result band gets clear air above it and
+//       the numbers start further right in the stacked layout.
 const url = new URL('../public/comic/index.html', import.meta.url);
 let html = readFileSync(url, 'utf8');
 
@@ -53,6 +71,21 @@ if (!html.includes('data-i18n="pricingBtn"')) {
     'azt javasoljuk.\']]',
     'azt javasoljuk.\'],[\'Mennyibe kerül?\',\'A 48 órás diagnózis fix 750 €, ami levonódik a megvalósítás árából. A megvalósítás 2 900 €-tól indul fix árajánlattal, az üzemeltetés 390 €/hótól. Minden ár az árazási oldalon: misisimi.com/pricing\']]'
   );
+}
+
+if (!html.includes('id="layout-fixes"')) {
+  const style =
+    '<style id="layout-fixes">' +
+    'html[lang="hu"] .issue-heading{font-size:clamp(21px,3.8vmin,60px)!important}' +
+    '.speech::after{background:inherit!important}' +
+    '@media(max-aspect-ratio:6/5){.value-result{margin-top:clamp(16px,3.5vh,34px)!important;padding-left:clamp(14px,4vw,30px)!important}}' +
+    '</style>';
+  const end = html.indexOf('</head>');
+  if (end < 0) throw new Error('Comic head is missing');
+  html = html.slice(0, end) + style + html.slice(end);
+  for (const n of ['01', '02', '03', '04']) {
+    inject("label:'#" + n + ". szám ·", "label:'#" + n + ". oldal ·");
+  }
 }
 
 writeFileSync(url, html);
