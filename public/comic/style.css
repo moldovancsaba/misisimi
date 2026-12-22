@@ -13,7 +13,7 @@ nav a:hover,.link:hover{text-decoration:underline;text-decoration-thickness:3px}
 .btn:hover,.case:hover{translate:-2px -3px;box-shadow:6px 7px var(--ink)}
 .hero{position:relative;padding:5vw 0 5vw 5%;border-bottom:5px solid;background:radial-gradient(#cbab7938 1px,transparent 1.3px) 0 0/6px 6px}
 .art,.art:after{position:absolute;inset:0 0 0 46%;background:var(--ink);clip-path:polygon(13% 0,100% 0,100% 100%,0 100%)}
-.art:after{content:'';inset:0 0 0 5px;background:url(duo.webp) center/cover}
+.art:after{content:'';inset:0 0 0 5px;background:url(duo.webp?v=2) center top/cover}
 small{font-size:19px;padding:6px 13px;transform:rotate(-2deg);box-shadow:none;border-width:2px;letter-spacing:.06em}
 h1{font-size:7.45vw;line-height:.96;letter-spacing:0;margin:2vw 0 1.6vw;transform:rotate(-2deg);width:46%}
 h1 span{display:block;-webkit-text-stroke:.025em var(--ink)}
