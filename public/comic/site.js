@@ -89,11 +89,12 @@ const steps=hu?[
 ['01. Map the work','For a fixed fee, we trace one workflow, measure its cost and give you a business case. If a simpler digital process will do the job, we’ll recommend it.'],
 ['02. Build & launch','We agree on a project price and what success looks like. We connect your tools, test real examples with your team and train the people who will use the system.'],
 ['03. Keep it running','You get the operating guide at handover. Optional monthly support covers monitoring, fixes and a review of actual results against your starting numbers.']]
-const live=location.pathname.startsWith('/preview')
+const isPreview = location.pathname.startsWith('/preview')
+const otherLanguage = isPreview ? t('/preview/hu', '/preview') : t('/hu', '/en')
 document.body.innerHTML=`
 <header><a class="logo" href="#"><img src="/comic/misisimi.svg?v=7" alt="misisimi"></a>
 <nav><a href="#work">${work}</a><a href="#services">${services}</a><a href="#value">${value}</a></nav>
-<div class="row"><a href="${live?t('/preview/hu','/preview'):t('hu.html','index.html')}">${t('HU','EN')}</a><a class="btn" href="#contact">${talk} <em aria-hidden="true">→</em></a></div></header>
+<div class="row"><a href="${otherLanguage}">${t('HU','EN')}</a><a class="btn" href="#contact">${talk} <em aria-hidden="true">→</em></a></div></header>
 <main><div class="hero"><small>${t('AI consulting & automation','AI-tanácsadás és automatizálás')}</small>
 <h1>${t('Less busywork.','Kevesebb admin.')}<span>${t('More business.','Több üzlet.')}</span></h1>
 <p>${t('We find the repetitive work slowing your team down, calculate what it costs, then build AI systems to take it off their hands.','Felmérjük, mely ismétlődő feladatok lassítják a csapatot, kiszámoljuk a költségüket, majd AI-rendszert építünk az automatizálásukra.')}</p>
