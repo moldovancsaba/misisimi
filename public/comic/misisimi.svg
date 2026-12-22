@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 442 122">
+<title>MisiSimi</title>
+<defs>
+<path id="m" d="M0 72V0H21L31 28 43 0H63V72H43V37L31 61 19 37V72Z"/>
+<path id="i" d="M0 0H21V72H0Z"/>
+<path id="s" d="M54 0L50 18H20V25L48 33 54 41V62L44 72H0L4 54H34V47L6 39 0 31V10L10 0Z"/>
+<g id="letters">
+<use xlink:href="#m"/><use xlink:href="#i" x="68"/><use xlink:href="#s" x="94"/><use xlink:href="#i" x="153"/>
+<use xlink:href="#s" x="215"/><use xlink:href="#i" x="274"/><use xlink:href="#m" x="300"/><use xlink:href="#i" x="368"/>
+</g>
+<linearGradient id="split" gradientUnits="userSpaceOnUse" x1="0" x2="389"><stop offset=".5" stop-color="#ffdc22"/><stop offset=".5" stop-color="#bd70ff"/></linearGradient>
+<path id="bolt" d="M239 5L199 53 225 48 164 112 186 66 162 71 198 10Z"/>
+</defs>
+<g transform="translate(36 25) rotate(-2 194 36) skewX(-11)" stroke="#100e18" stroke-linejoin="round">
+<use xlink:href="#letters" y="7" stroke-width="14"/>
+<use xlink:href="#letters" stroke-width="13"/>
+<g stroke="none" fill="#ffda20"><use xlink:href="#m"/><use xlink:href="#i" x="68"/><use xlink:href="#s" x="94"/><use xlink:href="#i" x="153"/></g><g stroke="none" fill="#bc68ff"><use xlink:href="#s" x="215"/><use xlink:href="#i" x="274"/><use xlink:href="#m" x="300"/><use xlink:href="#i" x="368"/></g>
+<use xlink:href="#letters" fill="none" stroke="#fff9dc" stroke-width="1.6"/>
+</g>
+<g transform="translate(24 0)"><use xlink:href="#bolt" stroke="#100e18" stroke-width="9" stroke-linejoin="round" fill="#ff3828"/>
+<path d="M201 14L176 58 208 14Z" fill="#fff5c3"/>
+</g></svg>

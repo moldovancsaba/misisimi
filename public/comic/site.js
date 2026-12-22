@@ -17,7 +17,7 @@ const steps=hu?[
 ['03. Keep it running','You get the operating guide at handover. Optional monthly support covers monitoring, fixes and a review of actual results against your starting numbers.']]
 const live=location.pathname.startsWith('/preview')
 document.body.innerHTML=`
-<header><a class="logo" href="#">Misi<span>Simi</span></a>
+<header><a class="logo" href="#"><img src="/comic/misisimi.svg" alt="MisiSimi"></a>
 <nav><a href="#work">${work}</a><a href="#services">${services}</a><a href="#value">${value}</a></nav>
 <div class="row"><a href="${live?t('/preview/hu','/preview'):t('hu.html','index.html')}">${t('HU','EN')}</a><a class="btn" href="#contact">${talk} <em>↗</em></a></div></header>
 <main><div class="hero"><small>${t('AI consulting & automation','AI-tanácsadás és automatizálás')}</small>

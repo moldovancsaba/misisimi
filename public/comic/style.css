@@ -25,11 +25,11 @@ h2{font-size:clamp(42px,4.7vw,90px);margin:0 0 2.2vw}
 h2:after{content:'';display:inline-block;width:1em;height:.65em;background:linear-gradient(100deg, transparent 20%,var(--red) 21% 30%,transparent 31% 42%,var(--red) 43% 52%,transparent 53% 64%,var(--red) 65% 74%,transparent 75%);transform:skew(-16deg)}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.55vw}
 .case{text-align:left;padding:0;background:white;position:relative;font-size:clamp(20px,1.9vw,38px);display:flex;flex-direction:column}
-.case i{display:block;width:100%;aspect-ratio:1.23;background:url(panels.webp) 0 0/203% auto;border-bottom:3px solid}
+.case i{display:block;width:100%;aspect-ratio:1;background:url(panels.webp?v=2) 0 0/203% auto;border-bottom:3px solid}
 .case:nth-child(2) i{background-position:right top}
 .case:nth-child(3) i{background-position:left bottom}
 .case:nth-child(4) i{background-position:right bottom}
-.case:last-child i{background:url(flag.webp) center/cover}
+.case:last-child i{background:url(flag.webp?v=2) center/cover}
 .case b{position:absolute;top:0;left:0;padding:5px 10px;background:var(--gold);border:solid;border-width:0 2px 2px 0;font-weight:400;font-size:19px}
 .case span{padding:14px;width:100%}
 .case span:after{content:'↗';float:right;font:bold 20px Arial}
@@ -55,3 +55,7 @@ em{font:bold .9em Arial}html[lang=hu] h1{font-size:6.4vw}@media(max-width:720px)
 #value label{display:flex;flex-direction:column;justify-content:end}
 #value strong{font:30px B;margin-top:8px}
 input[type=range]{accent-color:#c92e22;cursor:pointer;height:44px;padding:0;margin:0;border:none}
+.logo{transform:none;display:block}.logo img{display:block;width:clamp(168px,18vw,315px)}header{padding-block:10px}@media(max-width:480px){.logo img{width:42vw}.row{gap:9px}}
+@media(max-width:370px){header .btn{font-size:16px;padding:8px}header em{display:none}.actions{gap:10px}.art small{font-size:4vw}#value output{font-size:28px;overflow-wrap:anywhere}}
+@media(max-width:380px){.case{min-width:0;font-size:16px}.case span{padding:6px;overflow-wrap:anywhere}}
+@media(max-width:950px){.case:last-child{grid-column:span 2}.case:last-child i{aspect-ratio:1.82}}
