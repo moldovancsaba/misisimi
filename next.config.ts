@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
         { source: "/preview", destination: "/comic/index.html" },
         { source: "/preview/hu", destination: "/comic/hu.html" },
         { source: "/doomed", destination: "/comic/doomed.html" },
+      { source: "/pricing", destination: "/pricing.html" },
         { source: "/brand/social-preview-doomed.jpg", destination: "/api/doomed-social" },
       ],
     };
