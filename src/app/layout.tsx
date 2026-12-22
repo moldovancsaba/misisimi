@@ -35,28 +35,28 @@ const sigmar = Sigmar({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.misisimi.com"),
-  title: "misisimi — AI execution that goes live",
-  description: "Production-ready AI systems in weeks. No pilots. No hourly billing. Start with a diagnostic.",
+  title: "misisimi — Done is better than perfect.",
+  description: "Misi and Csaba build practical AI and automation systems. Explore the comic, calculate the value of your time, and book a 48-hour diagnostic.",
   openGraph: {
-    title: "misisimi — AI execution that goes live",
-    description: "Production-ready AI systems in weeks. No pilots. No hourly billing. Start with a diagnostic.",
+    title: "misisimi — Done is better than perfect.",
+    description: "Misi and Csaba build practical AI and automation systems. Explore the comic, calculate the value of your time, and book a 48-hour diagnostic.",
     url: "https://www.misisimi.com",
     siteName: "misisimi",
     type: "website",
     images: [
       {
-        url: "/hero.png",
-        width: 768,
-        height: 768,
-        alt: "MISISIMI site illustration",
+        url: "/brand/social-preview.jpg",
+        width: 1200,
+        height: 630,
+        alt: "misisimi comic cover: Misi and Csaba — Done > Perfect. 48H Diagnostic.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "misisimi — AI execution that goes live",
-    description: "Production-ready AI systems in weeks. No pilots. No hourly billing. Start with a diagnostic.",
-    images: ["/hero.png"],
+    title: "misisimi — Done is better than perfect.",
+    description: "Misi and Csaba build practical AI and automation systems. Explore the comic, calculate the value of your time, and book a 48-hour diagnostic.",
+    images: ["/brand/social-preview.jpg"],
   },
 };
 
