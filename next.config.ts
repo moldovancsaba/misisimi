@@ -5,9 +5,9 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         { source: "/en", destination: "/comic/index.html" },
-        { source: "/hu", destination: "/comic/hu.html" },
+        { source: "/hu", destination: "/comic/index.html" },
         { source: "/preview", destination: "/comic/index.html" },
-        { source: "/preview/hu", destination: "/comic/hu.html" },
+        { source: "/preview/hu", destination: "/comic/index.html" },
       ],
     };
   },
