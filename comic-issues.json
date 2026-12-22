@@ -1,0 +1,39 @@
+[
+  {
+    "number": 1,
+    "title": "Done is better than perfect",
+    "status": "published",
+    "published": "2026-12-22",
+    "destination": "/comic/index.html",
+    "cover": "/brand/social-preview.jpg",
+    "description": "The original MISISIMI comic. Practical AI, automation and the 48-hour diagnostic.",
+    "languages": [
+      "en",
+      "hu"
+    ]
+  },
+  {
+    "number": 2,
+    "title": "Done is better than doomed",
+    "status": "unlisted",
+    "published": "2026-12-22",
+    "destination": "/comic/doomed.html",
+    "cover": "/brand/social-preview-doomed.jpg",
+    "description": "An alternate green edition.",
+    "languages": [
+      "en"
+    ]
+  },
+  {
+    "number": 3,
+    "title": "The Business of Survival",
+    "status": "published",
+    "published": "2026-12-23",
+    "destination": "/comic/issue-3/index.html",
+    "cover": "/comic/issue-3/cover.webp",
+    "description": "You are the CEO. Eight real business challenges, three resources and your decisions.",
+    "languages": [
+      "en"
+    ]
+  }
+]

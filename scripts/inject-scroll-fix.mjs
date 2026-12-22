@@ -88,4 +88,11 @@ if (!html.includes('id="layout-fixes"')) {
   }
 }
 
+if (!html.includes('id="archive-link"')) {
+  inject('<nav class="reader-tools" aria-label="Reader controls">', '<nav class="reader-tools" aria-label="Reader controls"><a id="archive-link" class="issue-archive" href="/issues" data-i18n="archiveBtn">Issues</a>');
+  inject("faqBtn:'Straight answers / FAQ',", "faqBtn:'Straight answers / FAQ',archiveBtn:'Issues',");
+  inject("faqBtn:'Egyenes válaszok / GYIK',", "faqBtn:'Egyenes válaszok / GYIK',archiveBtn:'Számok',");
+  inject('</head>', '<style>.issue-archive{display:grid;place-items:center;min-height:30px;padding:3px 7px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px var(--ink);font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap}.issue-archive:hover{background:var(--yellow)}@media(max-width:370px){.reader-tools{gap:3px}.issue-archive{font-size:10px;padding:3px 4px}}</style></head>');
+}
+
 writeFileSync(url, html);
