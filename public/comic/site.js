@@ -28,7 +28,7 @@ document.body.innerHTML=`
 <section id="services"><h2>${services}</h2><div class="steps">${steps.map(([name,body])=>`<article><h3>${name}</h3>${body}</article>`).join('')}</div></section>
 <section id="value"><h2>${t('What’s your time worth?','Mennyit ér az időtök?')}</h2>
 <p>${t('Try one weekly task, like compiling sales reports. Change the example figures to match your team.','Válasszatok egy heti feladatot, például az értékesítési riport összeállítását. Írjátok át a példa számait a saját adataitokra.')}</p>
-<div class="steps">${t(['Team hours per week','Cost per hour (HUF)','Time you expect to save (%)'],['Heti munkaórák összesen','Óránkénti költség (Ft)','Várt időmegtakarítás (%)']).map((s,i)=>`<label>${s}<input type=number min=0 step=any max=${i===2?100:100000000} value=${[20,6000,40][i]}></label>`).join('')}</div>
+<div class="steps">${t(['Team hours per week','Cost per hour (HUF)','Time you expect to save (%)'],['Heti munkaórák összesen','Óránkénti költség (Ft)','Várt időmegtakarítás (%)']).map((s,i)=>`<label>${s}<strong aria-hidden="true"></strong><input type=range min=0 step=${[1,100,1][i]} max=${[400,50000,100][i]} value=${[20,6000,40][i]}></label>`).join('')}</div>
 <output></output><p>${t('This estimates the value of time freed over 52 weeks. Cash savings depend on how you use that time and what the system costs to build and run.','A becslés 52 hét felszabaduló munkaidejének értékét mutatja. A tényleges pénzügyi eredmény az idő felhasználásától, a fejlesztés és az üzemeltetés költségétől függ.')}</p></section></main>
 <footer id="contact"><h2>${t('Bring us one bottleneck','Mi lassítja a csapatot?')}</h2>
 <p>${t('Our approach is designed for companies of more than 10 people and over HUF 500 million in annual revenue. Smaller teams with high-volume work are welcome too.','Elsősorban 10 főnél nagyobb, évi 500 millió Ft feletti árbevételű cégeknek ajánljuk a szolgáltatást. Sok ismétlődő feladattal kisebb csapatok is kereshetnek.')}</p>
@@ -47,6 +47,11 @@ modal.querySelector('button').onclick=()=>modal.close()
 const inputs=[...document.querySelectorAll('input')]
 function update(){
  const [hours,cost,share]=inputs.map(i=>i.valueAsNumber)
+ inputs.forEach((input,i)=>{
+   const value=input.valueAsNumber.toLocaleString(hu?'hu-HU':'en-GB')+[t(' hours',' óra'),t(' HUF',' Ft'),'%'][i]
+   input.previousElementSibling.textContent=value
+   input.setAttribute('aria-valuetext',value)
+ })
  const saved=hours*52*share/100
  const fmt=n=>n.toLocaleString(hu?'hu-HU':'en-GB',{maximumFractionDigits:1})
  document.querySelector('output').textContent=inputs.every(i=>i.value&&i.validity.valid)?fmt(saved)+t(' hours/year · HUF ',' óra/év · ')+fmt(saved*cost)+t(' per year',' Ft/év'):t('Check your figures','Ellenőrizd az adatokat')
