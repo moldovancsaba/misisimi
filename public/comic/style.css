@@ -13,7 +13,7 @@ nav a:hover,.link:hover{text-decoration:underline;text-decoration-thickness:3px}
 .btn:hover,.case:hover{translate:-2px -3px;box-shadow:6px 7px var(--ink)}
 .hero{position:relative;padding:5vw 0 5vw 5%;border-bottom:5px solid;background:radial-gradient(#cbab7938 1px,transparent 1.3px) 0 0/6px 6px}
 .art,.art:after{position:absolute;inset:0 0 0 46%;background:var(--ink);clip-path:polygon(13% 0,100% 0,100% 100%,0 100%)}
-.art:after{content:'';inset:0 0 0 5px;background:url(hero.webp) center/cover}
+.art:after{content:'';inset:0 0 0 5px;background:url(duo.webp) center/cover}
 small{font-size:19px;padding:6px 13px;transform:rotate(-2deg);box-shadow:none;border-width:2px;letter-spacing:.06em}
 h1{font-size:7.45vw;line-height:.96;letter-spacing:0;margin:2vw 0 1.6vw;transform:rotate(-2deg);width:46%}
 h1 span{display:block;-webkit-text-stroke:.025em var(--ink)}
@@ -49,3 +49,6 @@ dialog button{float:right;background:none;border:none;font-size:28px}
 @media(max-width:950px){nav{display:none}.grid{grid-template-columns:repeat(3,1fr);gap:20px}.actions .btn{font-size:20px;padding:12px}.link{font-size:14px}}
 @media(max-width:720px){header .btn{font-size:18px;padding:9px 12px}.row{gap:15px}.hero{padding:38px 5% 0}.art{position:relative;inset:auto;aspect-ratio:1.5;margin:34px -5.56% 0;clip-path:none;border-top:4px solid}.art:after{clip-path:none;inset:0}h1{font-size:16vw;width:100%;margin:24px 0 18px}.hero p{max-width:none;margin-bottom:22px}.actions{gap:20px}.steps{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:14px}.case span{padding:10px}.case span:after{display:none}section,footer{padding:36px 5%}h2{margin-bottom:22px}.logo{font-size:31px}}
 em{font:bold .9em Arial}html[lang=hu] h1{font-size:6.4vw}@media(max-width:720px){html[lang=hu] h1{font-size:13.9vw}}
+.art small{position:absolute;z-index:1;bottom:6%;left:14%;font-size:clamp(16px,1.8vw,36px);box-shadow:3px 3px var(--ink)}
+.art small+small{left:auto;right:6%;color:white;background:#7021a6;transform:rotate(2deg)}
+@media(max-width:720px){.art small{left:5%;padding:5px 8px;font-size:4.6vw}}

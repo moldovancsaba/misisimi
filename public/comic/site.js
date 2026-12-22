@@ -23,7 +23,7 @@ document.body.innerHTML=`
 <main><div class="hero"><small>${t('AI consulting & automation','AI-tanácsadás és automatizálás')}</small>
 <h1>${t('Less busywork.','Kevesebb admin.')}<span>${t('More business.','Több üzlet.')}</span></h1>
 <p>${t('We find the repetitive work slowing your team down, calculate what it costs, then build AI systems to take it off their hands.','Felmérjük, mely ismétlődő feladatok lassítják a csapatot, kiszámoljuk a költségüket, majd AI-rendszert építünk az automatizálásukra.')}</p>
-<div class="actions"><a class="btn" href="#contact">${t('Talk to us','Beszéljünk')} <em>→</em></a><a class="link" href="#work">${t('See our work','Munkáink')} ↓</a></div><div class="art"></div></div>
+<div class="actions"><a class="btn" href="#contact">${t('Talk to us','Beszéljünk')} <em>→</em></a><a class="link" href="#work">${t('See our work','Munkáink')} ↓</a></div><div class="art"><small>Misi · ${t('The Hero','A hős')}</small><small>Simi · ${t('The Villain','A főgonosz')}</small></div></div>
 <section id="work"><h2>${t('AI in action','AI a gyakorlatban')}</h2><div class="grid">${cases.map(([name],i)=>`<button class="case"><i></i><b>#0${i+1}</b><span>${name}</span></button>`).join('')}</div></section>
 <section id="services"><h2>${services}</h2><div class="steps">${steps.map(([name,body])=>`<article><h3>${name}</h3>${body}</article>`).join('')}</div></section>
 <section id="value"><h2>${t('What’s your time worth?','Mennyit ér az időtök?')}</h2>
