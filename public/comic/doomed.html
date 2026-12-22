@@ -7,6 +7,19 @@
 <meta name="description" content="misisimi, THE DOOMED EDITION: an alternate reality where done is better than doomed. Same mission. Different universe.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#050D08">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="misisimi">
+<meta property="og:title" content="misisimi — Done is better than doomed. | THE DOOMED EDITION">
+<meta property="og:description" content="misisimi, THE DOOMED EDITION: an alternate reality where done is better than doomed. Same mission. Different universe.">
+<meta property="og:url" content="https://www.misisimi.com/doomed">
+<meta property="og:image" content="https://www.misisimi.com/brand/social-preview-doomed.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="misisimi comic cover, DOOMED EDITION: Misi and Csaba — Done > Doomed. 48H Diagnostic.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="misisimi — Done is better than doomed. | THE DOOMED EDITION">
+<meta name="twitter:description" content="misisimi, THE DOOMED EDITION: an alternate reality where done is better than doomed. Same mission. Different universe.">
+<meta name="twitter:image" content="https://www.misisimi.com/brand/social-preview-doomed.jpg">
 <style>
   html{background:#050D08}
   body{margin:0;background:#050D08}
@@ -42,6 +55,7 @@
     h = h.replace(/perfection/g, 'doom').replace(/Perfection/g, 'Doom');
     h = h.replace(/PERFECT/g, 'DOOMED').replace(/Perfect/g, 'Doomed').replace(/perfect/g, 'doomed');
     h = h.split('href="https://www.misisimi.com/en"').join('href="https://www.misisimi.com/doomed"');
+    h = h.split('/brand/social-preview.jpg').join('/brand/social-preview-doomed.jpg');
     h = h.replace(/<link rel="alternate"[^>]*>\s*/g, '');
     for (var i = 0; i < SWAPS.length; i++) h = h.split(SWAPS[i][0]).join(SWAPS[i][1]);
     return h;
