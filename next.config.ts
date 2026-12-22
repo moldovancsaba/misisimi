@@ -2,15 +2,12 @@ import type { NextConfig } from "next";
 import registry from "./comic-issues.json";
 
 const published = registry.filter(issue => issue.status === "published").sort((a, b) => b.published.localeCompare(a.published) || b.number - a.number);
-const latest = published[0];
-if (!latest) throw new Error("No published comic issue");
 const available = published;
 
 const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
-        { source: "/", destination: latest.destination },
         { source: "/issues", destination: "/comic/archive.html" },
         ...available.map(issue => ({ source: `/issue/${issue.number}`, destination: issue.destination })),
         { source: "/en", destination: "/comic/index.html" },
