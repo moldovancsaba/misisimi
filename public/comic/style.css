@@ -194,3 +194,21 @@ details strong{font-size:.9em}
  .frames .key{--cols:5;--size:34cqw}
  .frames .cheer,.frames .shopper{--size:32cqw}
 }
+
+.estimate {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 18px 24px;
+  max-width: 760px;
+  font: inherit;
+}
+.estimate-metric {
+  display: grid;
+  gap: 4px;
+  border-top: 3px solid currentColor;
+  padding-top: 10px;
+}
+.estimate-metric strong {
+  font: 400 clamp(29px, 5vw, 44px)/1 B, sans-serif;
+  overflow-wrap: anywhere;
+}

@@ -14,10 +14,10 @@ const cases=[
   t('Time from decision to delivery','A döntéstől a megvalósításig eltelt idő')
  ],
  [
-  t('What earned the order?','Miből lett rendelés?'),
-  t('We built a system that connects photo analysis with audience and click data. Teams can compare what people saw with what they did next. For a shop like Anna’s, the question is which ad brought in orders.',
-    'A fotók elemzését közönségadatokkal és kattintásokkal kötöttük össze. Így összevethető, mit láttak az emberek és mit tettek utána. Anna boltjában például az számít, melyik reklámból lett rendelés.'),
-  t('Cost per response by campaign','Egy válaszra jutó költség kampányonként')
+  t('Visual intelligence that informs decisions','Vizuális elemzés a jobb döntésekért'),
+  t('We build visual detection and content intelligence systems that identify what appears in images and interpret it in context. Our advanced KYC systems combine these findings with industry expertise to explain why they matter and recommend the next action with the greatest business value. We have a proven track record of delivering these capabilities in real projects.',
+    'Vizuális felismerő és tartalomelemző rendszereink azonosítják, mi látható a képeken, és a kapcsolódó tartalom alapján értelmezik a látottakat. Fejlett KYC-rendszereink iparági szakértelemmel egészítik ki a felismerést, megmagyarázzák, miért fontos egy-egy megállapítás, és javaslatot tesznek a következő, legnagyobb üzleti értéket ígérő lépésre. Ezeket a képességeket már megvalósított projektekben alkalmaztuk.'),
+  t('Detection accuracy, expert agreement and the outcomes of recommended actions','Felismerési pontosság, egyezés a szakértői értékeléssel és a javasolt intézkedések eredménye')
  ],
  [
   t('The lost blueprint','Az elveszett tervrajz'),
@@ -33,8 +33,8 @@ const cases=[
  ],
 ]
 const topics = t(
- ['Sovereign coding & content delivery','Workflow design','Data analysis','Knowledge discovery','Systematic semantic analysis'],
- ['Szuverén fejlesztés és tartalomátadás','Munkafolyamatok tervezése','Adatelemzés','Tudásfeltárás','Szisztematikus szemantikai elemzés']
+ ['Sovereign coding & content delivery','Workflow design','Visual intelligence & KYC','Knowledge discovery','Systematic semantic analysis'],
+ ['Szuverén fejlesztés és tartalomátadás','Munkafolyamatok tervezése','Vizuális elemzés és KYC','Tudásfeltárás','Szisztematikus szemantikai elemzés']
 )
 // Artwork, speaker, dialogue or caption, accessible scene description, sound effect.
 const pages = [
@@ -105,7 +105,9 @@ ${chapters}</section>
 <section id="value"><h2>${t('What’s your time worth?','Mennyit ér az időtök?')}</h2>
 <p>${t('Try one weekly task, like compiling sales reports. Change the example figures to match your team.','Válasszatok egy heti feladatot, például az értékesítési riport összeállítását. Írjátok át a példa számait a saját adataitokra.')}</p>
 <div class="steps">${t(['Team hours per week','Cost per hour (HUF)','Time you expect to save (%)'],['Heti munkaórák összesen','Óránkénti költség (Ft)','Várt időmegtakarítás (%)']).map((s,i)=>`<label>${s}<strong aria-hidden="true"></strong><input type=range min=0 step=${[1,100,1][i]} max=${[400,50000,100][i]} value=${[20,6000,40][i]}></label>`).join('')}</div>
-<output></output><p>${t('This estimates the value of time freed over 52 weeks. Cash savings depend on how you use that time and what the system costs to build and run.','A becslés 52 hét felszabaduló munkaidejének értékét mutatja. A tényleges pénzügyi eredmény az idő felhasználásától, a fejlesztés és az üzemeltetés költségétől függ.')}</p></section></main>
+<output class="estimate"><span class="estimate-metric">
+<strong data-estimate="hours"></strong><span>${t('Hours freed per year','Felszabaduló munkaóra évente')}</span></span>
+<span class="estimate-metric"><strong data-estimate="value"></strong><span>${t('Value of that time per year','A felszabaduló idő éves értéke')}</span></span></output><p>${t('This estimates the value of time freed over 52 weeks. Cash savings depend on how you use that time and what the system costs to build and run.','A becslés 52 hét felszabaduló munkaidejének értékét mutatja. A tényleges pénzügyi eredmény az idő felhasználásától, a fejlesztés és az üzemeltetés költségétől függ.')}</p></section></main>
 <footer id="contact"><h2>${t('Bring us one bottleneck','Mi lassítja a csapatot?')}</h2>
 <p>${t('Our approach is designed for companies of more than 10 people and over HUF 500 million in annual revenue. Smaller teams with high-volume work are welcome too.','Elsősorban 10 főnél nagyobb, évi 500 millió Ft feletti árbevételű cégeknek ajánljuk a szolgáltatást. Sok ismétlődő feladattal kisebb csapatok is kereshetnek.')}</p>
 <p>${t('Tell us what repeats, how often and which tools you use. We’ll suggest what to measure first.','Írjátok meg, mi ismétlődik, milyen gyakran és milyen eszközökkel dolgoztok. Javaslunk egy első mérési pontot.')}</p>
@@ -121,7 +123,9 @@ function update(){
  })
  const saved=hours*52*share/100
  const fmt=n=>n.toLocaleString(hu?'hu-HU':'en-GB',{maximumFractionDigits:1})
- document.querySelector('output').textContent=inputs.every(i=>i.value&&i.validity.valid)?fmt(saved)+t(' hours/year · HUF ',' óra/év · ')+fmt(saved*cost)+t(' per year',' Ft/év'):t('Check your figures','Ellenőrizd az adatokat')
+ document.querySelector('[data-estimate="hours"]').textContent = fmt(saved)
+ const value = fmt(saved * cost)
+ document.querySelector('[data-estimate="value"]').textContent = hu ? value + '\u00a0Ft' : 'HUF\u00a0' + value
 }
 document.oninput=update
 update()
