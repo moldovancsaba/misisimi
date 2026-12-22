@@ -54,6 +54,8 @@
   function transform(h) {
     h = h.split("issueStamp:'Issue #01'").join("issueStamp:'Issue #02'");
     h = h.split("label:'Issue #").join("label:'Story #");
+    h = h.split('href="/pricing"').join('href="/pricing/doomed"');
+    h = h.split('misisimi.com/pricing').join('misisimi.com/pricing/doomed');
     h = h.split('data-i18n="issueStamp">Issue #01<').join('data-i18n="issueStamp">Issue #02<');
     h = h.replace(/perfection/g, 'doom').replace(/Perfection/g, 'Doom');
     h = h.replace(/PERFECT/g, 'DOOMED').replace(/Perfect/g, 'Doomed').replace(/perfect/g, 'doomed');
