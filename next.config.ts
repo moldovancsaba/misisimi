@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
         ...available.map(issue => ({ source: `/issue/${issue.number}`, destination: issue.destination })),
         { source: "/en", destination: "/comic/index.html" },
         { source: "/hu", destination: "/comic/hu.html" },
+        { source: "/preview/issue/3", destination: "/comic/issue-3/index.html" },
         { source: "/preview", destination: "/comic/index.html" },
         { source: "/preview/hu", destination: "/comic/hu.html" },
         { source: "/doomed", destination: "/comic/doomed.html" },
@@ -27,6 +28,10 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/preview/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/comic/issue-3/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
