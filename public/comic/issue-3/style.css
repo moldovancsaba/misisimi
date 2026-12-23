@@ -44,3 +44,26 @@
 .edition-lang a{display:grid;place-items:center;padding:6px 9px;font-weight:bold;text-decoration:none;color:#06668e;font-size:13px}
 .edition-lang a[aria-current=page]{background:var(--yellow)}
 @media(max-width:600px){.reader-header nav{max-width:calc(100% - 77px);flex-wrap:wrap;justify-content:flex-end;gap:3px}.edition-lang a{padding:5px;font-size:11px}.reader-header .nav-button{padding:5px 7px;font-size:11px}.pager output{min-width:42px}.reader-header .pager button{min-width:23px}.reader-header .stamp{max-width:62px}html[lang=hu] .cover h1{font-size:clamp(34px,10vw,55px)}}
+
+/* One shared control height and baseline across all reader navigation groups. */
+.reader-header nav{--nav-height:44px;--nav-font:14px;align-items:flex-start}
+.reader-header nav>.nav-button,.reader-header nav>.pager,.reader-header nav>.edition-lang{height:var(--nav-height);min-height:var(--nav-height);border:2px solid #000;flex:0 0 auto;align-self:flex-start;white-space:nowrap;font-size:var(--nav-font)}
+.reader-header nav>.nav-button{padding:0 12px}
+.reader-header nav>.pager{padding:0;align-items:center}
+.reader-header nav>.pager button{height:100%;min-height:0;display:grid;place-items:center;padding:0 6px}
+.reader-header nav>.pager output{font-size:var(--nav-font);line-height:1;min-width:76px;padding:0 6px}
+.reader-header nav>.edition-lang a{height:100%;min-height:0;display:grid;place-items:center;padding:0 11px;font-size:var(--nav-font);line-height:1}
+@media(max-width:600px){
+ .reader-header nav{--nav-height:40px;--nav-font:11px;gap:4px;max-width:calc(100% - 77px)}
+ .reader-header nav>.nav-button{padding:0 7px}
+ .reader-header nav>.pager button{min-width:23px;padding:0 3px;font-size:22px}
+ .reader-header nav>.pager output{min-width:42px;padding:0 3px}
+ .reader-header nav>.edition-lang a{padding:0 6px}
+}
+@media(max-width:349px){
+ .reader-header nav{gap:3px;--nav-font:10px}
+ .reader-header nav>.nav-button{padding:0 5px}
+ .reader-header nav>.pager button{min-width:20px}
+ .reader-header nav>.pager output{min-width:38px}
+ .reader-header nav>.edition-lang a{padding:0 4px}
+}
