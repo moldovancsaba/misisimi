@@ -1,49 +1,63 @@
-export const scenes = [
-["001","The Invisible Workforce","Monday · 08:42 · Your office","Your employees are already using AI. Nobody asked permission. Nobody knows where company data goes. But the work is getting done faster.","They're solving problems. Find out which ones.","First establish what data is leaving the company.",[
-["Ban every AI tool.","Employees return to manual work. Some continue using AI privately.",0,-12,-12],
-["Give everyone an AI subscription.","Adoption accelerates, but duplicated subscriptions and uncontrolled data use remain.",-15,12,-5],
-["Discover actual usage and establish safe boundaries.","You identify valuable use cases and introduce proportionate controls.",-5,-5,12]]],
-["014","The Automation Trap","Tuesday · 10:15 · Operations","Your operations manager wants to automate a weekly reporting process. Nobody can explain why three of its seven approval steps exist.","Why are we doing those steps at all?","Map the process before building anything.",[
-["Automate the existing workflow.","The same unnecessary approvals now happen faster.",-18,8,-5],
-["Remove unnecessary steps, then automate selectively.","The simplified workflow needs less software and fewer approvals.",-5,18,8],
-["Keep the process manual.","You avoid implementation costs, but retain the existing workload.",0,-10,0]]],
-["023","The Data Dungeon","Wednesday · 14:30 · Finance","Three spreadsheets show three different revenue figures. Your new AI assistant confidently produces a fourth.","We need one number we can actually use.","And we need to know where it comes from.",[
-["Buy an enterprise AI analytics platform.","The platform inherits contradictory source data.",-22,-8,-10],
-["Establish authoritative sources and data ownership.","Reporting becomes more reliable. The foundation is ready for future automation.",-8,-6,15],
-["Use a human-verified spreadsheet for now.","A limited, inexpensive solution restores confidence while postponing integration.",-2,4,5]]],
-["037","The Expensive Promise","Thursday · 11:00 · Boardroom","A vendor promises to transform your entire business. The presentation looks impressive. The proposal contains no measurable baseline.","Can we try it on one real problem?","What would success look like in numbers?",[
-["Sign the transformation contract.","You commit substantial resources before establishing measurable value.",-30,-10,-5],
-["Commission a bounded, measurable pilot.","You gain evidence before deciding whether to scale.",-10,8,10],
-["Reject the proposal and measure internal costs.","You preserve capital and establish a baseline for a later decision.",0,-5,5]]],
-["048","The Human Factor","Friday · 09:20 · Team meeting","Your best employees are worried. They believe the automation programme is designed to replace them. One has already started looking for another job.","Ask them what they hate doing every day.","Explain what changes, what stays and who is accountable.",[
-["Mandate adoption immediately.","Usage increases, but cooperation and retention deteriorate.",0,8,-25],
-["Design the first improvements with employees.","The team identifies practical opportunities and participates in the change.",-5,8,18],
-["Pause the rollout and resolve legitimate concerns.","Delivery slows, but you protect relationships and clarify the purpose.",0,-10,12]]],
-["062","The Perfect System","Week 3 · 16:45 · Product review","The project has grown from one useful feature into a complete platform. The team has spent weeks discussing architecture. Nothing is in use.","Ship something useful.","With a clear boundary and a way to verify it.",[
-["Finish the entire platform before release.","Scope expands and value remains delayed.",-20,-20,-5],
-["Release one safe, tested workflow.","Real usage reveals which improvements actually matter.",-8,20,10],
-["Cancel the oversized project and retain useful work.","You stop further spending but must rebuild confidence in delivery.",0,5,-5]]],
-["081","The Digital Debt","Month 2 · 07:55 · System alert","An automation has stopped working. The person who built it has left. Nobody owns the integration or understands its dependencies.","Restore the useful part first.","Then make sure somebody owns it.",[
-["Buy another tool to replace it.","You restore some functionality but introduce another dependency.",-15,5,-8],
-["Assign ownership, document and simplify.","Maintenance becomes predictable and the team can recover from failures.",-8,-5,15],
-["Retire the automation if its value no longer justifies it.","You remove maintenance overhead and accept a limited manual workload.",5,-5,5]]],
-["097","The Cost of Waiting","Month 3 · 17:30 · Your office","Your competitors are experimenting. Your customers expect faster service. You have limited resources and must decide what comes next.","Pick the next useful problem.","Compare the cost of action with the cost of doing nothing.",[
-["Launch a company-wide AI programme.","You move aggressively, accepting substantial execution risk.",-25,-15,-5],
-["Prioritise the next opportunity using measured value.","You build a repeatable improvement process rather than chasing technology.",-5,15,10],
-["Deliberately defer low-value investments.","You protect resources and schedule a review when conditions change.",8,-5,5]]]
+/* Each original story section has its own date, scene, dialogue and destination IDs.
+   Sections are deliberately not numbered in chronological order. */
+const rows = [
+['001',1,'The invisible workforce',1,'Monday morning. Employees are using AI tools without a company policy. Your inbox is full, customers are waiting, and a competitor just launched a faster service. What do you do first?','They are already solving real problems.','Find out which information goes outside the company.',[
+ ['Ban external AI tools.', '047', [0,-5,-8]],['Buy subscriptions for everyone.', '112',[-12,8,-3]],['Investigate actual usage and protect sensitive data.', '083',[-4,-3,8]]]],
+['047',3,'The quiet workaround',1,'You announce a ban. By Wednesday the official tool usage is zero. But a team member admits that customer emails are still being copied to a personal account.','A ban does not remove the need.','Find the exposure before it becomes an incident.',[
+ ['Keep the ban and increase monitoring.','137',[0,-6,-8]],['Create a controlled alternative with employees.','026',[-4,3,8]]]],
+['112',2,'The subscription parade',4,'Every team now has a subscription. Sales has produced hundreds of drafts, but operations bought overlapping tools and finance cannot identify the owners.','Something is moving, but what improved?','Count licences, access and measurable outcomes.',[
+ ['Let teams experiment independently.','164',[-8,4,-3]],['Limit the experiment to one measurable pilot.','092',[-4,3,5]]]],
+['083',4,'The discovery wall',5,'Your interviews reveal two urgent problems: slow handoffs between departments and contradictory revenue figures. The company can only fix one first.','Pick the bottleneck people feel every day.','Reliable decisions need reliable data.',[
+ ['Map one repetitive workflow.','056',[-2,5,4]],['Fix the conflicting financial data.','191',[-4,-2,7]]]],
+['137',7,'The unseen leakage',9,'A customer asks why a confidential support message appeared in an external draft. Nobody can tell which service processed it. Your team is nervous about admitting mistakes.','Make it safe to tell the truth.','Establish facts and contain the exposure.',[
+ ['Investigate and contain the data exposure.','214',[-6,-8,3]],['Invite employees to rebuild the rules together.','118',[-3,-4,8]]]],
+['026',6,'The controlled sandbox',1,'A small team agrees to use approved test data and to flag risky requests. They want to start with customer support, but the wider team still mistrusts the initiative.','Start where people can see a real benefit.','Keep humans responsible for sensitive decisions.',[
+ ['Take time to rebuild team trust.','118',[-3,-3,7]],['Test a supervised support workflow.','073',[-5,5,3]]]],
+['164',6,'The licence bill',10,'The first invoice arrives. Three departments use competing tools and the fastest team cannot explain its output quality. The finance director wants a decision this week.','Cancel tools that have no measurable purpose.','Review contracts and who owns the data.',[
+ ['Audit and consolidate the subscriptions.','232',[7,-4,3]],['Ask one vendor for a combined platform.','151',[-12,-3,-5]]]],
+['092',8,'A testable promise',2,'You select the reporting pilot. The team wants to automate everything at once, but the existing process contains seven approvals and nobody owns the last three.','Remove the steps nobody needs.','Define an acceptance test before writing code.',[
+ ['Start with a human-reviewed support pilot instead.','073',[-4,3,4]],['Test one simplified reporting workflow.','176',[-5,6,6]]]],
+['056',7,'The unnecessary approval',12,'The workflow map reveals that the same information is copied into three tools and two approvals exist only because of an old system. The team proposes a small integration.','Delete work before automating it.','Make retries and errors visible.',[
+ ['Measure a simplified pilot.','176',[-5,7,5]],['Fix the handoff between the existing tools.','204',[-4,6,4]]]],
+['191',9,'Three versions of revenue',14,'Finance finds contradictory spreadsheet totals. The AI answer sounds convincing but cannot identify its sources. One client renewal is now at risk of being misreported.','Fix the source, not the presentation.','Separate confidential records from experiments.',[
+ ['Establish ownership of the source data.','188',[-6,-4,9]],['Review access and sensitive information first.','249',[-5,-5,7]]]],
+['214',12,'Contain the incident',9,'You stop the affected integration, preserve the relevant records, and review access. One client wants an explanation; the support team needs a safe way to continue working.','Restore the useful manual process.','Communicate verified facts, not guesses.',[
+ ['Stabilise access and repair trust before scaling.','305',[-8,-5,7]],['Build a measured, isolated replacement.','271',[-7,-1,4]]]],
+['118',14,'The human factor',12,'Employees explain that they are afraid of being replaced and tired of repetitive tasks. They suggest a checklist that could save hours without removing important judgment.','Let them design the first improvement.','Agree who approves results and handles failures.',[
+ ['Co-design one better process.','322',[-3,5,9]],['Appoint a responsible owner and create safe guidelines.','257',[-4,1,7]]]],
+['073',11,'A difficult ticket',15,'The pilot drafts straightforward replies quickly. A complaint involving a refund is routed incorrectly. No customer reply has gone out yet, but an escalation decision is needed.','Keep the fast drafts.','Escalate refunds and exceptional cases to people.',[
+ ['Improve the escalation rules and measure accuracy.','271',[-4,6,6]],['Pause automation and restore the manual queue.','305',[0,-4,5]]]],
+['232',14,'The renewal deadline',10,'You find unused licences and incompatible reporting. A renewal offer expires tomorrow. The vendor claims savings without showing a baseline.','Pay for results, not seats.','Know the exit terms before committing.',[
+ ['Keep only tools with evidence of value.','271',[7,3,5]],['Compare a limited vendor proposal with the current costs.','340',[-3,-2,3]]]],
+['151',13,'The platform pitch',11,'A vendor demonstrates a polished dashboard. The proposed integration assumes your data is clean and its annual commitment exceeds the original budget.','Try one real problem first.','Do not mistake the demonstration for acceptance.',[
+ ['Negotiate a bounded pilot and an exit condition.','340',[-5,-1,4]],['Decline and simplify the process internally.','322',[3,1,3]]]],
+['176',15,'The measurable pilot',2,'The simplified workflow is running in a test environment. Reports take less time, but two exceptional records still require review. The board asks when it can be rolled out.','Ship the useful part.','Document the exceptions and measure ongoing results.',[
+ ['Release one workflow with acceptance checks.','271',[-5,9,5]],['Assign an owner before a wider launch.','257',[-4,4,8]]]],
+['204',12,'The broken handoff',13,'The new integration transfers orders correctly except when a timeout triggers a duplicate. A manual workaround is available. Operations asks whether to automate the next department too.','Fix the existing handoff first.','Make retries idempotent and failures visible.',[
+ ['Fix duplicate handling and establish ownership.','257',[-5,5,7]],['Remove the unnecessary handoff entirely.','322',[-3,8,4]]]],
+['188',16,'One trusted number',14,'Finance now agrees on the authoritative source. The corrected report is smaller and less flashy, but users trust it. The next request is to forecast every product line immediately.','Start with the decision that matters.','Keep data provenance and a human review step.',[
+ ['Measure one useful forecast against actual outcomes.','271',[-5,5,6]],['Document ownership and establish a review process.','257',[-4,3,8]]]],
+['249',13,'The access review',9,'The review removes several shared accounts and reveals sensitive records in a test folder. Your team needs a safer way to continue experimenting.','Use safe test data, not production secrets.','Set access boundaries that can actually be enforced.',[
+ ['Contain the exposure and restore a safe workflow.','305',[-5,-4,7]],['Define a responsible owner and audit trail.','257',[-4,2,8]]]],
+['305',22,'Stabilise first',9,'Customer service is back under control. You have protected the immediate operation but progress is slow. The board must decide whether to restart one controlled improvement or defer investment.','A small safe improvement can rebuild confidence.','Make the acceptance criteria explicit.',[
+ ['Restart one controlled workflow with human oversight.','399',[-5,7,6]],['Defer the project without a review date.','387',[0,-6,-3]]]],
+['271',24,'The evidence is in',8,'Your pilot produces a measured reduction in repetitive work and the team has recorded its remaining exceptions. You can expand carefully or buy a much larger transformation package.','Use the evidence to choose the next small win.','Scale only what can be owned and tested.',[
+ ['Scale the proven workflow in stages.','399',[-5,9,5]],['Commit to a company-wide package immediately.','374',[-25,3,-4]]]],
+['322',21,'The simpler business',12,'Several steps have been removed without AI and employees can explain the new workflow. A manager wants to restore the previous approval layers in the name of safety.','Keep the work that actually matters.','Protect the controls that really reduce risk.',[
+ ['Keep the lean process and measure the remaining bottleneck.','399',[4,8,6]],['Restore all approvals and wait for a perfect platform.','387',[-5,-8,-3]]]],
+['257',25,'Who owns tomorrow?',16,'There is an owner, a documented failure path and a clear test for the improvement. The owner asks for maintenance time. Another manager says the tool should run itself.','Make support part of delivery.','A system without an owner creates debt.',[
+ ['Allocate maintenance time and review measurable value.','399',[-4,6,7]],['Remove the owner and rely on the automation.','362',[0,-5,-9]]]],
+['340',23,'The contract decision',11,'The vendor provides a revised proposal. It still includes a broad licence commitment, but a small verified pilot is now possible. The decision will set the budget for the next quarter.','Buy the smallest useful result.','Require a clear exit and acceptance checks.',[
+ ['Sign only for the measured pilot with an exit condition.','399',[-7,5,5]],['Accept the annual transformation package.','374',[-28,-4,-4]]]],
+['399',35,'The adaptive business',17,'You have a useful improvement, an owner, and evidence for the next decision. The company has not become perfect; it has become better at improving.','Done is better than perfect.','Measure, document, then make the next decision.',[], 'Identify one actual workflow and establish its baseline.'],
+['387',37,'The cost of waiting',8,'Your initial risk is contained, but the repetitive workload survives. The competition moves faster and the team has no agreed date for its next experiment.','Do not let caution turn into permanent delay.','A reversible, measured experiment is a reasonable next step.',[], 'Compare the cost of waiting with the cost of a small safe pilot.'],
+['374',40,'The expensive transformation',11,'The contract brings fixed costs, integrations and a long list of deliverables. The earlier evidence covered only a narrow workflow. The board is now asking for proof of return.','Recover the useful parts of the investment.','Set clear acceptance criteria and renegotiate scope.',[], 'Review recurring commitments and identify the first measurable return.'],
+['362',42,'The fragile business',16,'The automation fails while its former owner is working elsewhere. The team cannot diagnose the failure, and customers are waiting. Improvement has created a new operational dependency.','Restore the useful manual workflow.','Give the system an owner and document the failure path.',[], 'Map failure points, ownership and recovery procedures before expanding.']
 ];
-export const initial = [75,65,65];
-export const resources = ["Money","Time","Trust"];
-export function scoresFor(history) {
-  return history.reduce((scores,choice,index)=>scores.map((v,i)=>Math.max(0,Math.min(100,v+scenes[index][6][choice][i+2]))),[...initial]);
-}
-export function ending(scores) {
-  if(Math.min(...scores)<20)return ["The Fragile Business","One of your critical resources is dangerously depleted. Stabilise the business before committing to another major initiative."];
-  if(Math.min(...scores)>=60)return ["The Adaptive Business","You have preserved the foundations of a sustainable business while exploring practical improvements. Keep measuring, learning and adapting."];
-  if(scores[0]<35)return ["The Expensive Transformation","Your transformation has consumed substantial financial capacity. Establish measurable returns before investing further."];
-  if(scores[2]<40)return ["The Disconnected Company","Your technology decisions have weakened human relationships. Rebuild trust before accelerating change."];
-  return ["The Unfinished Business","You have made progress, but important trade-offs remain unresolved. Identify your weakest resource before choosing the next project."];
-}
-export function validHistory(value) {
-  return Array.isArray(value)&&value.length<=scenes.length&&value.every(v=>Number.isInteger(v)&&v>=0&&v<3);
-}
+export const sections=Object.fromEntries(rows.map(([id,day,title,art,story,misi,csaba,choices,recommendation])=>[id,{id,day,title,art,story,misi,csaba,choices:choices.map(([label,to,delta])=>({label,to,delta})),recommendation}]));
+export const start='001';
+export const initial=[75,65,65];
+export const resources=['Money','Time','Trust'];
+export function transition(history,to){const current=history.at(-1)?.to||start;const choice=sections[current]?.choices.find(c=>c.to===to);if(!choice)throw Error('Invalid branch');return [...history,{from:current,to}];}
+export function validHistory(value){if(!Array.isArray(value))return false;let h=[];try{for(const entry of value){if(entry.from!==(h.at(-1)?.to||start))return false;h=transition(h,entry.to)}return true}catch{return false}}
+export function scoresFor(history){return history.reduce((scores,{from,to})=>{const delta=sections[from].choices.find(c=>c.to===to).delta;return scores.map((v,i)=>Math.max(0,Math.min(100,v+delta[i])))},[...initial])}

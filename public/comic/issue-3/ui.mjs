@@ -1,14 +1,28 @@
-import {scenes,initial,resources,ending} from './game.mjs';
+import {sections,start,initial,resources,transition,validHistory,scoresFor} from './game.mjs';
 const $=id=>document.getElementById(id);
-const key='misisimi-issue-3-free-v1';
-let page=0, answers=Array(scenes.length).fill(null);
-try{const saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved)&&saved.length===scenes.length&&saved.every(v=>v===null||Number.isInteger(v)&&v>=0&&v<3))answers=saved}catch{}
+const key='misisimi-issue-3-branch-v2';
+let trail=[],started=false;
+try{const saved=JSON.parse(localStorage.getItem(key));if(validHistory(saved))trail=saved}catch{}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const save=()=>{try{localStorage.setItem(key,JSON.stringify(answers))}catch{}};
-const scores=()=>answers.reduce((v,a,i)=>a===null?v:v.map((n,j)=>Math.max(0,Math.min(100,n+scenes[i][6][a][j+2]))),[...initial]);
-const meters=()=>'<div class="resource-bar">'+resources.map((r,i)=>`<div class="resource">${r} · ${scores()[i]}/100<div class="meter" role="meter" aria-label="${r}" aria-valuenow="${scores()[i]}" aria-valuemin="0" aria-valuemax="100"><span style="width:${scores()[i]}%"></span></div></div>`).join('')+'</div>';
-$('page').innerHTML=['Cover',...scenes.map(s=>s[1]),'Your move'].map((name,i)=>`<option value="${i}">${String(i+1).padStart(2,'0')}/10 · ${esc(name)}</option>`).join('');
-function showChapter(i){const s=scenes[i],answer=answers[i];$('chapter').innerHTML=`<header class="chapter-heading"><span class="page-number">PAGE ${s[0]} · ${i+1}/8</span><span class="place">${esc(s[2])}</span><h2 tabindex="-1">${esc(s[1])}</h2></header><div class="story-panel"><img class="scene-art" src="/comic/issue-3/panel-${i+1}.webp" alt="${esc(s[1])}"><p class="story-text">${esc(s[3])}</p><div class="advisers">${['Misi','Csaba'].map((name,j)=>`<div class="adviser"><img src="/comic/issue-3/${name.toLowerCase()}.webp" alt="${name}"><div class="speech"><b>${name}</b><p>${esc(s[4+j])}</p></div></div>`).join('')}</div></div><div class="choices"><h3>WHAT DO YOU DO?</h3>${s[6].map((c,j)=>`<button class="choice" data-choice="${j}" aria-pressed="${answer===j}"><span class="letter">${'ABC'[j]}</span><span>${esc(c[0])}</span></button>`).join('')}${answer===null?'':`<div class="consequence"><strong>THE CONSEQUENCE</strong><p>${esc(s[6][answer][1])}</p></div>`}<p class="note">Choose if you want to explore the consequences, or turn the page.</p></div>${answers.some(a=>a!==null)?meters():''}`;document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{answers[i]=Number(b.dataset.choice);save();showChapter(i);document.querySelector('[data-choice="'+answers[i]+'"]').focus()})}
-function showEnding(){const count=answers.filter(a=>a!==null).length,complete=count===scenes.length;const [title,desc]=complete?ending(scores()):['Your move','You do not need to complete the comic to get started. Let’s identify the business problem that matters to you.'];$('chapter').innerHTML=`<div class="ending"><span class="page-number">BACK COVER</span><h2 tabindex="-1">${esc(title)}</h2><p>${esc(desc)}</p>${count?meters():''}${count&&!complete?'<p class="note">Showing the consequences of '+count+' selected decisions; unfinished decisions are not scored.</p>':''}<p>Start with a fixed-scope 48-hour diagnostic. We map the bottleneck, the risks and a practical route to a working first version.</p><a class="cta" href="/en#booking">BOOK 48H DIAGNOSTIC</a><a class="nav-button" href="/pricing">Pricing</a><p class="note">This fictional simulation is illustrative, not a business assessment.</p><button class="nav-button" id="reset">Reset decisions</button></div>`;$('reset').onclick=()=>{answers.fill(null);save();showEnding()}}
-function go(n,focus=true){page=Math.max(0,Math.min(scenes.length+1,n));$('page').value=page;$('position').textContent=String(page+1).padStart(2,'0')+'/10';$('prev').disabled=$('back').disabled=page===0;$('next').disabled=$('forward').disabled=page===scenes.length+1;$('cover').hidden=page!==0;$('play').hidden=page===0;if(page===scenes.length+1)showEnding();else if(page)showChapter(page-1);if(focus){window.scrollTo(0,0);if(page)$('chapter').querySelector('h2').focus({preventScroll:true})}}
-$('page').onchange=e=>go(Number(e.target.value));$('begin').onclick=()=>go(1);$('prev').onclick=$('back').onclick=()=>go(page-1);$('next').onclick=$('forward').onclick=()=>go(page+1);go(0,false);
+function save(){try{localStorage.setItem(key,JSON.stringify(trail))}catch{}}
+const current=()=>trail.at(-1)?.to||start;
+function meters(){const scores=scoresFor(trail);return '<div class="resource-bar" aria-label="Illustrative resources">'+resources.map((r,i)=>`<div class="resource">${r} · ${scores[i]}/100<div class="meter" role="meter" aria-label="${r}" aria-valuenow="${scores[i]}" aria-valuemin="0" aria-valuemax="100"><span style="width:${scores[i]}%"></span></div></div>`).join('')+'</div>'}
+function render(scroll=true){
+ const node=sections[current()];
+ $('play').hidden=!started;
+ $('position').textContent=started?'§ '+node.id:'COVER';
+ $('prev').disabled=!started;
+ $('next').disabled=started;
+ $('back').disabled=!started;
+ if(!started){if(scroll)window.scrollTo({top:0,behavior:'instant'});return}
+ const last=trail.at(-1);const prior=last?sections[last.from].choices.find(c=>c.to===last.to):null;
+ $('chapter').innerHTML=`<header class="chapter-heading"><span class="page-number">§ ${node.id}</span><span class="place">2027 · DAY ${node.day}</span><h2 tabindex="-1">${esc(node.title)}</h2></header><div class="story-panel"><div class="story-art"><img class="scene-art" src="/comic/issue-3/panel-${node.art}.webp" alt=""></div><p class="story-text">${esc(node.story)}</p><div class="advisers">${['Misi','Csaba'].map((name,i)=>`<div class="adviser"><img src="/comic/issue-3/${name.toLowerCase()}.webp" alt="${name}"><div class="speech"><b>${name}</b><p>${esc(i?node.csaba:node.misi)}</p></div></div>`).join('')}</div></div><div class="choices">${prior?`<p class="decision-receipt">YOUR DECISION: ${esc(prior.label)}</p>`:''}${node.choices.length?`<h3>WHAT DO YOU DO?</h3>${node.choices.map((choice,i)=>`<button class="choice" data-to="${choice.to}"><span class="letter">${'ABC'[i]}</span><span>${esc(choice.label)}<small class="turn-to">TURN TO § ${choice.to}</small></span></button>`).join('')}`:`<h3>THE END · YOUR NEXT MOVE</h3><p class="recommendation">${esc(node.recommendation)}</p><a class="cta" href="#booking">BOOK 48H DIAGNOSTIC</a><p class="note">This fictional scenario is illustrative, not a financial forecast.</p>`}</div>${meters()}`;
+ document.querySelectorAll('[data-to]').forEach(button=>button.onclick=()=>{trail=transition(trail,button.dataset.to);save();render()});
+ if(scroll){$('play').scrollIntoView({block:'start',behavior:'instant'});$('chapter').querySelector('h2').focus({preventScroll:true})}
+}
+function startStory(fresh=false){if(fresh)trail=[];started=true;save();render()}
+function previous(){if(!started)return;if(trail.length){trail.pop();save();render()}else{started=false;render()}}
+$('begin').onclick=()=>startStory(true);$('next').onclick=()=>startStory(true);$('prev').onclick=$('back').onclick=previous;
+$('restart').onclick=()=>{trail=[];save();started=false;render()};
+if(trail.length){const resume=document.createElement('button');resume.className='turn';resume.textContent='RESUME YOUR STORY';resume.onclick=()=>startStory();$('begin').after(resume)}
+render(false);

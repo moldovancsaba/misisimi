@@ -1,17 +1,60 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MISISIMI #03 — The Business of Survival</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="Eight real business challenges. Your company, your decisions, your consequences."><meta name="theme-color" content="#121212"><meta property="og:title" content="MISISIMI #03 — The Business of Survival"><meta property="og:image" content="https://www.misisimi.com/comic/issue-3/cover.webp"><link rel="icon" href="/brand/favicon.ico"><link rel="stylesheet" href="/brand/comic-brand.css"><link rel="stylesheet" href="/comic/issue-3/style.css"></head>
+<title>MISISIMI #03 — The Business of Survival</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="A branching 2027 business adventure. Your decisions determine the next day."><meta name="theme-color" content="#121212"><meta property="og:title" content="MISISIMI #03 — The Business of Survival"><meta property="og:image" content="https://www.misisimi.com/comic/issue-3/cover.webp"><link rel="icon" href="/brand/favicon.ico"><link rel="stylesheet" href="/brand/comic-brand.css"><link rel="stylesheet" href="/comic/issue-3/style.css"><link rel="stylesheet" href="/comic/issue-3/service.css"></head>
 <body><a class="skip" href="#main">Skip to story</a>
-<header class="reader-header"><a class="stamp" href="/en#booking"><small>ISSUE #03</small><strong>48H</strong><span>START NOW</span></a><nav aria-label="Reader controls"><a class="nav-button" href="/issues">Issues</a><div class="pager"><button id="prev" aria-label="Previous page">‹</button><label class="page-jump"><output id="position" aria-hidden="true">01/10</output><select id="page" aria-label="Jump to page"></select></label><button id="next" aria-label="Next page">›</button></div><a class="nav-button" href="/pricing">Pricing</a></nav></header>
+<header class="reader-header"><a class="stamp" href="#booking"><small>ISSUE #03</small><strong>48H</strong><span>START NOW</span></a><nav aria-label="Reader controls"><a class="nav-button" href="/issues">Issues</a><div class="pager"><button id="prev" aria-label="Previous decision">‹</button><output id="position" aria-live="polite">COVER</output><button id="next" aria-label="Start story">›</button></div><a class="nav-button" href="/pricing">Pricing</a></nav></header>
 <main id="main">
 <section class="cover" id="cover" aria-label="Cover">
 <div class="cover-left"><div class="cover-mark"><img class="approved-logo" src="/brand/comic-logo.webp" alt="Misisimi"></div>
 
-<div class="cover-title-box"><h1 class="cover-title">THE BUSINESS OF SURVIVAL</h1><a class="cta" href="/en#booking">BOOK 48H DIAGNOSTIC</a><button type="button" class="turn" id="begin">TURN THE PAGE <span>↓</span></button></div></div>
+<div class="cover-title-box"><h1 class="cover-title">THE BUSINESS OF SURVIVAL</h1><a class="cta" href="#booking">BOOK 48H DIAGNOSTIC</a><button type="button" class="turn" id="begin">TURN THE PAGE <span>↓</span></button></div></div>
 <div class="cover-art"><img src="/comic/issue-3/cover.webp" alt="Misi and Csaba, illustrated business advisers in an office at dawn"></div>
 </section>
-<section id="play" hidden aria-label="Interactive comic"><div class="chapter" id="chapter"></div><div class="bottom-nav"><button id="back" class="nav-button">← Previous page</button><a class="cta" href="/en#booking">BOOK 48H DIAGNOSTIC</a><button id="forward" class="nav-button">Next page →</button></div></section>
-<noscript><p>JavaScript enables the interactive pages. <a href="/en#booking">Book a diagnostic</a> or <a href="/issues">browse issues</a>.</p></noscript>
-</main><footer><a href="/"><img class="approved-logo" src="/brand/comic-logo.webp" alt="Misisimi"></a><a href="/issues">All issues</a><a href="/pricing">Pricing</a><a href="/en#booking">Book a diagnostic</a></footer>
+<section id="play" hidden aria-label="Interactive comic"><div class="chapter" id="chapter"></div><div class="bottom-nav"><button id="back" class="nav-button">← Previous decision</button><a class="cta" href="#booking">BOOK 48H DIAGNOSTIC</a><button id="restart" class="nav-button">Restart story</button></div></section>
+<noscript><p>JavaScript enables the interactive pages. <a href="#booking">Book a diagnostic</a> or <a href="/issues">browse issues</a>.</p></noscript>
+<section id="value" class="page value-page" aria-labelledby="value-heading">
+ <div class="value-controls">
+  <h2 class="value-heading" id="value-heading" >WHAT’S YOUR TIME WORTH?</h2>
+  <p class="value-intro" >Pick one repetitive workflow. Move the sliders to match your team.</p>
+  <div class="value-sliders">
+   <div class="value-slider"><label for="value-hours" >Team hours per week</label><output id="read-hours" for="value-hours">20 h</output><input id="value-hours" type="range" min="0" max="400" step="1" value="20"></div>
+   <div class="value-slider"><label for="value-cost" >Cost per hour (EUR)</label><output id="read-cost" for="value-cost">30 EUR</output><input id="value-cost" type="range" min="0" max="200" step="1" value="30"></div>
+   <div class="value-slider"><label for="value-share" >Time you expect to save</label><output id="read-share" for="value-share">40%</output><input id="value-share" type="range" min="0" max="100" step="1" value="40"></div>
+  </div>
+ </div>
+ <div class="value-result">
+  <div class="answer-kicker" >THE PAYOFF</div>
+  <div class="value-metric"><output id="saved-hours" for="value-hours value-share">416</output><span class="metric-label" >Hours freed per year</span></div>
+  <div class="value-metric cost"><output id="saved-value" for="value-hours value-cost value-share"><span id="saved-amount">12,480</span><span id="saved-currency">EUR</span></output><span class="metric-label" >Estimated annual value of freed time</span></div>
+  <p class="value-note" >Estimated over 52 weeks. Actual cash savings depend on how you use the freed time and what the system costs to build and run.</p>
+  <button class="cta" type="button" data-book="General Diagnostic" >Let’s measure your workflow →</button>
+ </div>
+</section>
+<section id="booking" class="page back" aria-label="Back cover and booking">
+ <div class="closing">
+  <img class="closing-logo" src="/brand/comic-logo.webp" alt="Approved misisimi logo">
+  <h2 >TWO MINDS.<br>ONE MISSION.</h2>
+  <div class="speech"><small>MISI</small><span >Speed without structure breaks things.</span></div>
+  <div class="speech" style="align-self:flex-end;background:#f5eafa"><small style="color:#672a8c">CSABA</small><span >Rigor without shipping solves nothing.</span></div>
+  <div class="caption" >We build practical systems for live operations. Done is better than perfect.</div>
+ </div>
+ <div class="booking">
+  <h2 >YOUR MOVE.</h2>
+  <p >Start with a fixed-scope 48-hour diagnostic. We map the bottleneck, the risks and a practical route to a working v1.</p>
+  <form id="bookingForm">
+   <label class="full"><span >Diagnostic track</span><select id="track" name="track"></select></label>
+   <label><span >Name</span><input id="name" name="name" autocomplete="name" required></label>
+   <label><span >Work email</span><input id="email" name="email" type="email" autocomplete="email" required></label>
+   <label class="full"><span >What is slowing your team down?</span><textarea name="bottleneck" id="bottleneck" required rows="3"></textarea></label>
+   <button type="submit" class="cta full" >Prepare my 48-hour enquiry →</button>
+  </form>
+  <p class="note" id="formNote" >This opens an email draft to hello@misisimi.com. Nothing is sent until you send it from your email app.</p>
+  <div class="contact"><a href="mailto:hello@misisimi.com">hello@misisimi.com</a><button type="button" class="faq-open" id="faqOpen" >Straight answers / FAQ</button><a class="faq-open" href="/pricing" >Pricing</a></div>
+  <div class="footer">© 2026 misisimi</div>
+ </div>
+</section>
+</main><footer><a href="/"><img class="approved-logo" src="/brand/comic-logo.webp" alt="Misisimi"></a><a href="/issues">All issues</a><a href="/pricing">Pricing</a><a href="#booking">Book a diagnostic</a></footer>
+<dialog id="faqDialog"><button class="exit" id="faqClose" type="button" data-i18n="close">Close ×</button><h2 data-i18n="faqHeading">Straight answers.</h2><div id="faqs"></div></dialog>
 <script type="module" src="/comic/issue-3/ui.mjs"></script>
+<script type="module" src="/comic/issue-3/service.mjs"></script>
 </body></html>
