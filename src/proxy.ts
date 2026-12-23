@@ -1,10 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { defaultLocale, locales, type Locale } from '@/i18n/config';
 
-import registry from '../comic-issues.json';
-
-const latest = registry.filter(issue => issue.status === 'published').sort((a,b) => b.published.localeCompare(a.published) || b.number-a.number)[0];
-
 const supportedLocales = new Set<Locale>(locales);
 
 function normalizeCandidate(value: string): string[] {
@@ -41,19 +37,14 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // The homepage is served directly at / — never a redirect. Until the
+  // next issue is ready to launch, / serves the current comic (Issue #01)
+  // in the visitor's language.
   const locale = detectLocale(request.headers.get('accept-language'));
-  if (latest?.number !== 1) {
-    if (locale === 'hu' && latest?.languages.includes('hu')) {
-      const url = request.nextUrl.clone();
-      url.pathname = '/issue/' + latest.number + '/hu';
-      return NextResponse.redirect(url);
-    }
-    return NextResponse.next();
-  }
   const url = request.nextUrl.clone();
-  url.pathname = `/${locale}`;
+  url.pathname = locale === 'hu' ? '/comic/hu.html' : '/comic/index.html';
 
-  return NextResponse.redirect(url);
+  return NextResponse.rewrite(url);
 }
 
 export const config = {
