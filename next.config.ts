@@ -31,6 +31,7 @@ const nextConfig: NextConfig = {
       { source: "/brand/social-preview-issues-hu.jpg", destination: "/api/issues-social-hu" },
       { source: "/brand/social-preview-issue-3.jpg", destination: "/api/issue-3-social" },
       { source: "/brand/social-preview-issue-3-hu.jpg", destination: "/api/issue-3-social-hu" },
+      { source: "/brand/social-preview-hu.jpg", destination: "/api/issue-1-social-hu" },
       ],
     };
   },

@@ -24,6 +24,8 @@ let head = source.slice(0, end);
 head = head.replace('<html lang="en">', '<html lang="hu">')
   .replace(/<title>[^<]+<\/title>/, '<title>' + escape(metadata.title) + '</title>')
   .replace('id="canonical" href="https://www.misisimi.com/en"', 'id="canonical" href="https://www.misisimi.com/hu"');
+// The Hungarian edition has its own social preview image (Hungarian cover text).
+head = head.replaceAll('https://www.misisimi.com/brand/social-preview.jpg', 'https://www.misisimi.com/brand/social-preview-hu.jpg');
 for (const [key, value] of Object.entries(values)) {
   const pattern = new RegExp('(<meta (?:name|property)="' + key + '" content=")[^"]*(")');
   if (!pattern.test(head)) throw new Error('Missing metadata: ' + key);
