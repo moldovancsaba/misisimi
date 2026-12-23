@@ -32,6 +32,7 @@ header.top nav a:hover{text-decoration:underline}
 main{max-width:1020px;margin:0 auto;padding:34px 18px 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
 .card{background:#fff;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);display:flex;flex-direction:column}
 .card img.cover{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-bottom:3px solid var(--ink)}
+.card img.cover-wide{height:auto;aspect-ratio:auto 1200/630;object-fit:contain}
 .card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
 .stamp{align-self:flex-start;background:var(--yellow);border:2px solid var(--ink);padding:3px 10px;font-weight:900;letter-spacing:.1em;font-size:13px}
 .card h2{margin:2px 0 0;font-size:26px;font-style:italic}
@@ -68,7 +69,7 @@ footer a{color:var(--ink);font-weight:700}
     </div>
   </article>
   <article class="card">
-    <img class="cover" src="/brand/social-preview-doomed.jpg" alt="Issue #02 cover: the green DOOMED edition">
+    <img class="cover cover-wide" width="1200" height="630" src="/brand/social-preview-doomed.jpg" alt="Issue #02 cover: the green DOOMED edition">
     <div class="body">
       <span class="stamp">ISSUE #02</span>
       <span class="tag">THE DOOMED EDITION</span>
