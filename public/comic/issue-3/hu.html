@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MISISIMI #03 — A túlélés üzlete</title><link rel="alternate" hreflang="en" href="https://www.misisimi.com/issue/3"><link rel="alternate" hreflang="hu" href="https://www.misisimi.com/issue/3/hu"><link rel="canonical" href="https://www.misisimi.com/issue/3/hu"><meta name="description" content="2027-ben te vagy a vezérigazgató. A döntéseid határozzák meg a következő napot, a következményeket és a vállalkozás jövőjét."><meta name="theme-color" content="#121212"><meta property="og:title" content="MISISIMI #03 — A túlélés üzlete"><meta property="og:image" content="https://www.misisimi.com/comic/issue-3/cover.webp"><link rel="icon" href="/brand/favicon.ico"><link rel="stylesheet" href="/brand/comic-brand.css"><link rel="stylesheet" href="/comic/issue-3/style.css"><link rel="stylesheet" href="/comic/issue-3/service.css"></head>
+<body><a class="skip" href="#main">Ugrás a történetre</a>
+<header class="reader-header"><a class="stamp" href="#booking"><small>03. SZÁM</small><strong>48H</strong><span>KEZDJÜK</span></a><nav aria-label="Olvasó vezérlők"><a class="nav-button" href="/issues/hu">Számok</a><div class="pager"><button id="prev" aria-label="Előző döntés">‹</button><output id="position" aria-live="polite">BORÍTÓ</output><button id="next" aria-label="Történet indítása">›</button></div><a class="nav-button" href="/pricing?lang=hu">Árazás</a><div class="edition-lang" aria-label="Nyelv"><a href="/issue/3">EN</a><a href="/issue/3/hu" aria-current="page">HU</a></div></nav></header>
+<main id="main">
+<section class="cover" id="cover" aria-label="Borító">
+<div class="cover-left"><div class="cover-mark"><img class="approved-logo" src="/brand/comic-logo.webp" alt="Misisimi"></div>
+
+<div class="cover-title-box"><h1 class="cover-title">A TÚLÉLÉS ÜZLETE</h1><a class="cta" href="#booking">48 ÓRÁS DIAGNOSZTIKA</a><button type="button" class="turn" id="begin">Lapozz tovább <span>↓</span></button></div></div>
+<div class="cover-art"><img src="/comic/issue-3/cover.webp" alt="Misi és Csaba, illusztrált üzleti tanácsadók egy irodában, hajnalban"></div>
+</section>
+<section id="play" hidden aria-label="Interaktív képregény"><div class="chapter" id="chapter"></div><div class="bottom-nav"><button id="back" class="nav-button">← Előző döntés</button><a class="cta" href="#booking">48 ÓRÁS DIAGNOSZTIKA</a><button id="restart" class="nav-button">Történet újraindítása</button></div></section>
+<noscript><p>A JavaScript teszi interaktívvá az oldalakat. <a href="#booking">Foglalj diagnosztikát</a> vagy <a href="/issues/hu">böngészd a számokat</a>.</p></noscript>
+<section id="value" class="page value-page" aria-labelledby="value-heading">
+ <div class="value-controls">
+  <h2 class="value-heading" id="value-heading" >MENNYIT ÉR AZ IDŐTÖK?</h2>
+  <p class="value-intro" >Válassz egy ismétlődő folyamatot. Állítsd a csúszkákat a csapatod adataira.</p>
+  <div class="value-sliders">
+   <div class="value-slider"><label for="value-hours" >Heti munkaórák összesen</label><output id="read-hours" for="value-hours">20 h</output><input id="value-hours" type="range" min="0" max="400" step="1" value="20"></div>
+   <div class="value-slider"><label for="value-cost" >Óránkénti költség (EUR)</label><output id="read-cost" for="value-cost">30 EUR</output><input id="value-cost" type="range" min="0" max="200" step="1" value="30"></div>
+   <div class="value-slider"><label for="value-share" >Várt időmegtakarítás</label><output id="read-share" for="value-share">40%</output><input id="value-share" type="range" min="0" max="100" step="1" value="40"></div>
+  </div>
+ </div>
+ <div class="value-result">
+  <div class="answer-kicker" >A NYERESÉG</div>
+  <div class="value-metric"><output id="saved-hours" for="value-hours value-share">416</output><span class="metric-label" >Felszabaduló munkaóra évente</span></div>
+  <div class="value-metric cost"><output id="saved-value" for="value-hours value-cost value-share"><span id="saved-amount">12,480</span><span id="saved-currency">EUR</span></output><span class="metric-label" >A felszabaduló idő becsült éves értéke</span></div>
+  <p class="value-note" >52 hetes becslés. A tényleges pénzügyi eredmény a felszabaduló idő felhasználásától és a rendszer költségeitől függ.</p>
+  <button class="cta" type="button" data-book="General Diagnostic" >Mérjük fel a folyamatot →</button>
+ </div>
+</section>
+<section id="booking" class="page back" aria-label="Hátlap és foglalás">
+ <div class="closing">
+  <img class="closing-logo" src="/brand/comic-logo.webp" alt="Jóváhagyott misisimi logó">
+  <h2 >KÉT ELME.<br>EGY KÜLDETÉS.</h2>
+  <div class="speech"><small>MISI</small><span >A struktúra nélküli sebesség törékeny.</span></div>
+  <div class="speech" style="align-self:flex-end;background:#f5eafa"><small style="color:#672a8c">CSABA</small><span >A szállítás nélküli szigor semmit nem old meg.</span></div>
+  <div class="caption" >Valódi működéshez építünk praktikus rendszereket. A kész jobb, mint a tökéletes.</div>
+ </div>
+ <div class="booking">
+  <h2 >TE JÖSSZ.</h2>
+  <p >Kezdj fix keretű, 48 órás diagnosztikával. Feltérképezzük a szűk keresztmetszetet, a kockázatokat és az éles v1-hez vezető utat.</p>
+  <form id="bookingForm">
+   <label class="full"><span >Diagnosztikai terület</span><select id="track" name="track"></select></label>
+   <label><span >Név</span><input id="name" name="name" autocomplete="name" required></label>
+   <label><span >Munkahelyi e-mail</span><input id="email" name="email" type="email" autocomplete="email" required></label>
+   <label class="full"><span >Mi lassítja most a csapatodat?</span><textarea name="bottleneck" id="bottleneck" required rows="3"></textarea></label>
+   <button type="submit" class="cta full" >48 órás megkeresés előkészítése →</button>
+  </form>
+  <p class="note" id="formNote" >E-mail-vázlat nyílik a hello@misisimi.com címre. A levelet csak akkor küldöd el, ha az e-mail-alkalmazásban elküldöd.</p>
+  <div class="contact"><a href="mailto:hello@misisimi.com">hello@misisimi.com</a><button type="button" class="faq-open" id="faqOpen" >Egyenes válaszok / GYIK</button><a class="faq-open" href="/pricing?lang=hu" >Árazás</a></div>
+  <div class="footer">© 2026 misisimi</div>
+ </div>
+</section>
+</main><footer><a href="/issue/3/hu"><img class="approved-logo" src="/brand/comic-logo.webp" alt="Misisimi"></a><a href="/issues/hu">Összes lapszám</a><a href="/pricing?lang=hu">Árazás</a><a href="#booking">Diagnosztika foglalása</a></footer>
+<dialog id="faqDialog"><button class="exit" id="faqClose" type="button" data-i18n="close">Bezárás ×</button><h2 data-i18n="faqHeading">Egyenes válaszok.</h2><div id="faqs"></div></dialog>
+<script type="module" src="/comic/issue-3/ui.mjs"></script>
+<script type="module" src="/comic/issue-3/service.mjs"></script>
+</body></html>
