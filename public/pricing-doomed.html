@@ -63,6 +63,15 @@ fetch('/pricing.html', { credentials: 'same-origin' })
       s.textContent = old.textContent;
       old.replaceWith(s);
     });
+    // The pricing page's own language switch rewrites comic links to the
+    // newest normal issue (/issue/3...); inside the doomed universe every
+    // comic link must stay on /doomed, so re-apply the routing after it.
+    document.querySelectorAll('a').forEach(a => {
+      const h = a.getAttribute('href') || '';
+      if (h.startsWith('/issue/3') || h === '/en' || h === '/hu') {
+        a.href = '/doomed' + (h.includes('#') ? '#' + h.split('#')[1] : '');
+      }
+    });
   })
   .catch(() => {
     document.body.innerHTML = '<div class="doom-loading">THIS UNIVERSE FAILED TO LOAD. <a style="color:#39FF14" href="/pricing">ESCAPE TO THE NORMAL PRICING →</a></div>';

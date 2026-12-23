@@ -66,6 +66,15 @@ fetch('/pricing.html', { credentials: 'same-origin' })
     });
     const huBtn = document.getElementById('btn-hu');
     if (huBtn) huBtn.click();
+    // The pricing page's own language switch rewrites comic links to the
+    // newest normal issue (/issue/3...); inside the doomed universe every
+    // comic link must stay on /doomed/hu, so re-apply the routing after it.
+    document.querySelectorAll('a').forEach(a => {
+      const h = a.getAttribute('href') || '';
+      if (h.startsWith('/issue/3') || h === '/en' || h === '/hu') {
+        a.href = '/doomed/hu' + (h.includes('#') ? '#' + h.split('#')[1] : '');
+      }
+    });
   })
   .catch(() => {
     document.body.innerHTML = '<div class="doom-loading">EZ AZ UNIVERZUM NEM TÖLTŐDÖTT BE. <a style="color:#39FF14" href="/pricing">MENEKÜLÉS A NORMÁL ÁRAZÁSHOZ →</a></div>';
