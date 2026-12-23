@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        { source: "/", destination: "/comic/index.html" },
         { source: "/en", destination: "/comic/index.html" },
         { source: "/hu", destination: "/comic/hu.html" },
         { source: "/preview", destination: "/comic/index.html" },
