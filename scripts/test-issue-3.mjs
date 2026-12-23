@@ -6,3 +6,9 @@ function visit(id,h){visited.add(id);const node=sections[id];assert(node);assert
 visit(start,[]);
 assert.equal(visited.size,28);assert.equal(ends.size,4);assert.deepEqual(scoresFor([]),initial);assert(!validHistory([{from:start,to:'999'}]));assert.throws(()=>transition([],'399'));assert(paths.length>20);
 console.log('PASS:',visited.size,'reachable sections,',paths.length,'complete journeys,',ends.size,'endings,',Math.min(...lengths)+'–'+Math.max(...lengths),'sections per journey');
+
+const {sections: hungarian}=await import('../public/comic/issue-3/hu.mjs');
+for(const [id,section] of Object.entries(sections)){
+ if(hungarian[id].title===section.title || hungarian[id].day!==section.day || JSON.stringify(hungarian[id].choices.map(c=>c.to))!==JSON.stringify(section.choices.map(c=>c.to)))throw Error('Incorrect Hungarian branch '+id);
+}
+console.log('PASS: all Hungarian sections preserve the English decision graph');

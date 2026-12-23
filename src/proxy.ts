@@ -1,6 +1,10 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { defaultLocale, locales, type Locale } from '@/i18n/config';
 
+import registry from '../comic-issues.json';
+
+const latest = registry.filter(issue => issue.status === 'published').sort((a,b) => b.published.localeCompare(a.published) || b.number-a.number)[0];
+
 const supportedLocales = new Set<Locale>(locales);
 
 function normalizeCandidate(value: string): string[] {
@@ -38,6 +42,14 @@ export function proxy(request: NextRequest) {
   }
 
   const locale = detectLocale(request.headers.get('accept-language'));
+  if (latest?.number !== 1) {
+    if (locale === 'hu' && latest?.languages.includes('hu')) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/issue/' + latest.number + '/hu';
+      return NextResponse.redirect(url);
+    }
+    return NextResponse.next();
+  }
   const url = request.nextUrl.clone();
   url.pathname = `/${locale}`;
 

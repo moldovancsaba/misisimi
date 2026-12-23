@@ -2,13 +2,19 @@ import type { NextConfig } from "next";
 import registry from "./comic-issues.json";
 
 const published = registry.filter(issue => issue.status === "published").sort((a, b) => b.published.localeCompare(a.published) || b.number - a.number);
+const latest = published[0];
+if (!latest) throw new Error("No published comic issue");
 const available = published;
 
 const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        { source: "/", destination: latest.destination },
         { source: "/issues", destination: "/comic/archive.html" },
+        { source: "/issues/hu", destination: "/comic/archive-hu.html" },
+        { source: "/issue/3/hu", destination: "/comic/issue-3/index-hu.html" },
+        { source: "/issue/1/hu", destination: "/comic/hu.html" },
         ...available.map(issue => ({ source: `/issue/${issue.number}`, destination: issue.destination })),
         { source: "/en", destination: "/comic/index.html" },
         { source: "/hu", destination: "/comic/hu.html" },
@@ -31,11 +37,11 @@ const nextConfig: NextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
-        source: "/comic/issue-3/:path*",
+        source: "/doomed",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
-        source: "/doomed",
+        source: "/issue/2",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {

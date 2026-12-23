@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
-import { defaultLocale } from '@/i18n/config';
+import registry from '../../comic-issues.json';
 
 export default function RootPage() {
-  redirect(`/${defaultLocale}`);
+  const latest = registry.filter(issue => issue.status === 'published').sort((a,b) => b.published.localeCompare(a.published) || b.number-a.number)[0];
+  redirect(`/issue/${latest.number}`);
 }

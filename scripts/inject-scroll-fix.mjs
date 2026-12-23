@@ -95,4 +95,25 @@ if (!html.includes('id="archive-link"')) {
   inject('</head>', '<style>.issue-archive{display:grid;place-items:center;min-height:30px;padding:3px 7px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px var(--ink);font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap}.issue-archive:hover{background:var(--yellow)}@media(max-width:370px){.reader-tools{gap:3px}.issue-archive{font-size:10px;padding:3px 4px}}</style></head>');
 }
 
+if (!html.includes('/* locale-safe-links */')) {
+  inject('function applyLanguageRoute(code,changeRoute){', 'function applyLanguageRoute(code,changeRoute){\n /* locale-safe-links */\n if (!["/doomed","/issue/2"].includes(location.pathname)) { document.querySelectorAll(\'a[href="/issues"],a[href="/issues/hu"]\').forEach(e=>e.href=code==="hu"?"/issues/hu":"/issues"); document.querySelectorAll(\'a[href="/pricing"],a[href="/pricing?lang=hu"]\').forEach(e=>e.href=code==="hu"?"/pricing?lang=hu":"/pricing"); if(changeRoute && /^\\/issue\\/1(?:\\/hu)?\\/?$/.test(location.pathname)) history.replaceState(null,"",code==="hu"?"/issue/1/hu":"/issue/1"); }'.replaceAll('\\\\','\\'));
+}
 writeFileSync(url, html);
+
+// Pricing already has complete EN/HU copy. Keep the selected language and send
+// every return action to the latest issue rather than the original comic.
+const pricingFile=new URL('../public/pricing.html',import.meta.url);
+let pricing=readFileSync(pricingFile,'utf8');
+if(!pricing.includes('/* edition-language-links */')){
+ const registry=JSON.parse(readFileSync(new URL('../comic-issues.json',import.meta.url),'utf8'));
+ const latest=registry.filter(i=>i.status==='published').sort((a,b)=>b.published.localeCompare(a.published)||b.number-a.number)[0];
+ const en='/issue/'+latest.number,hu=latest.languages.includes('hu')?(latest.number===1?'/hu':en+'/hu'):en;
+ const marker='  document.documentElement.lang=l;';
+ if(!pricing.includes(marker))throw Error('Missing pricing locale anchor');
+ pricing=pricing.replace(marker,marker+ '\n  /* edition-language-links */\n  const target=l==="hu"?'+JSON.stringify(hu)+':'+JSON.stringify(en)+'; document.querySelectorAll(\'a[href="/en"],a[data-i18n="back"],a[data-i18n="cta"],a[data-i18n="ghost"],a[data-i18n="faqLink"]\').forEach(e=>e.href=target+ (["cta","faqLink"].includes(e.dataset.i18n)?"#booking":"")); document.querySelectorAll(\'a[data-i18n="pricingLink"]\').forEach(e=>e.href=l==="hu"?"/pricing?lang=hu":"/pricing"); const next=new URL(location.href); if(l==="hu")next.searchParams.set("lang","hu");else next.searchParams.delete("lang"); history.replaceState(null,"",next.pathname+next.search+next.hash);');
+ pricing=pricing.replace('if(new URLSearchParams(location.search).get("lang")==="hu")setLang("hu");','setLang(new URLSearchParams(location.search).get("lang")==="hu"?"hu":"en");');
+ // The initial logo is also a return link, even when the language is switched repeatedly.
+ pricing=pricing.replace('a[href="/en"],a[data-i18n="back"]','a[href="/en"],a[href="'+en+'"],a[href="'+hu+'"],a[data-i18n="back"]');
+ writeFileSync(pricingFile,pricing);
+}
+

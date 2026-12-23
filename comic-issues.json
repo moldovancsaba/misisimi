@@ -5,35 +5,50 @@
     "status": "published",
     "published": "2026-12-22",
     "destination": "/comic/index.html",
-    "cover": "/brand/social-preview.jpg",
+    "cover": "/comic/issue-1-cover.webp",
     "description": "The original MISISIMI comic. Practical AI, automation and the 48-hour diagnostic.",
     "languages": [
       "en",
       "hu"
-    ]
+    ],
+    "coverTitle": "DONE > PERFECT",
+    "titleHu": "A kész jobb, mint a tökéletes",
+    "coverTitleHu": "A KÉSZ > A TÖKÉLETES",
+    "descriptionHu": "Az eredeti MISISIMI képregény. Gyakorlatias AI, automatizálás és 48 órás diagnosztika."
   },
   {
     "number": 2,
     "title": "Done is better than doomed",
-    "status": "unlisted",
+    "status": "published",
     "published": "2026-12-22",
     "destination": "/comic/doomed.html",
-    "cover": "/brand/social-preview-doomed.jpg",
+    "cover": "/comic/issue-1-cover.webp",
     "description": "An alternate green edition.",
     "languages": [
       "en"
-    ]
+    ],
+    "coverTitle": "DONE > DOOMED",
+    "theme": "doomed",
+    "indexable": false,
+    "titleHu": "A kész jobb, mint az ítéletnap",
+    "coverTitleHu": "A KÉSZ > A VÉGZET",
+    "descriptionHu": "Alternatív zöld különkiadás, kizárólag angol nyelven."
   },
   {
     "number": 3,
     "title": "The Business of Survival",
-    "status": "draft",
+    "status": "published",
     "published": "2026-12-23",
     "destination": "/comic/issue-3/index.html",
     "cover": "/comic/issue-3/cover.webp",
-    "description": "You are the CEO. Eight real business challenges, three resources and your decisions.",
+    "description": "You are the CEO in 2027. Your decisions determine the next day, the consequences and the future of your business.",
     "languages": [
-      "en"
-    ]
+      "en",
+      "hu"
+    ],
+    "coverTitle": "THE BUSINESS OF SURVIVAL",
+    "titleHu": "A túlélés üzlete",
+    "coverTitleHu": "A TÚLÉLÉS ÜZLETE",
+    "descriptionHu": "2027-ben te vagy a vezérigazgató. A döntéseid határozzák meg a következő napot, a következményeket és a vállalkozás jövőjét."
   }
 ]
