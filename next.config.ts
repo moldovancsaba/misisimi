@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
       { source: "/brand/social-preview-pricing.jpg", destination: "/api/pricing-social" },
       { source: "/issue/3", destination: "/comic/issue-3/index.html" },
       { source: "/issue/3/hu", destination: "/comic/issue-3/hu.html" },
+      { source: "/issue/2", destination: "/comic/doomed.html" },
+      { source: "/issue/2/hu", destination: "/comic/doomed-hu.html" },
       { source: "/issue/1", destination: "/comic/index.html" },
       { source: "/issue/1/hu", destination: "/comic/hu.html" },
       { source: "/issues", destination: "/issues.html" },
@@ -46,6 +48,14 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/doomed/hu",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/issue/2",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/issue/2/hu",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
