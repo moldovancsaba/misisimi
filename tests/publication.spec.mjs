@@ -97,11 +97,11 @@ for (const [language, suffix] of locales) {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.goto('/issue/3' + suffix);
     const diagnostic = page.locator('#value [data-book]');
-    await diagnostic.evaluate(button => {
-      button.dataset.book = 'Ops Automation';
-    });
+    const track = page.locator('#track');
+    await track.selectOption('Ops Automation');
     await diagnostic.click();
-    await expect(page.locator('#track')).toHaveValue('Ops Automation');
+    await expect(track).toHaveValue('General Diagnostic');
+    await expect(track).toBeFocused();
 
   });
 

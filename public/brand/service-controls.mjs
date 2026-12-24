@@ -15,9 +15,11 @@ form.querySelector('button[type="submit"]').disabled = false;
 
 for (const button of document.querySelectorAll('[data-book]')) {
   button.addEventListener('click', () => {
-    byId('track').value = button.dataset.book;
+    const track = byId('track');
+    track.value = button.dataset.book;
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     byId('booking').scrollIntoView({ block: 'start', behavior: reducedMotion ? 'instant' : 'smooth' });
+    track.focus({ preventScroll: true });
   });
 }
 
