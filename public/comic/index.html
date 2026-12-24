@@ -440,7 +440,7 @@ function makeSpread(i){
 }
 for(let i=0;i<4;i++)spreadRoot.append(makeSpread(i));
 const pages=[document.getElementById('cover'),...spreadRoot.children,document.getElementById('value'),document.getElementById('booking')];
-const track=document.getElementById('track'),faqDialog=document.getElementById('faqDialog');
+const faqDialog=document.getElementById('faqDialog');
 function setLanguage(code,changeRoute=true){
  lang=code;const d=data[code];document.documentElement.lang=code;
  document.querySelectorAll('[data-i18n]').forEach(e=>{const key=e.dataset.i18n;if(['closingHeading','coverHeadline'].includes(key))e.innerHTML=d[key];else e.textContent=d[key]});
@@ -454,7 +454,6 @@ function gotoPage(i){pages[Math.max(0,Math.min(pages.length-1,i))].scrollIntoVie
 function update(){let best=0,dist=Infinity;const anchor=innerHeight*.28;pages.forEach((p,i)=>{const r=p.getBoundingClientRect();const v= r.top<=anchor&&r.bottom>anchor?0:Math.min(Math.abs(r.top-anchor),Math.abs(r.bottom-anchor));if(v<dist){dist=v;best=i}});active=best;document.getElementById('position').value=String(active+1).padStart(2,'0')+'/'+String(pages.length).padStart(2,'0');document.getElementById('prev').disabled=active===0;document.getElementById('next').disabled=active===pages.length-1}
 let busy=false;addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(()=>{update();busy=false})}},{passive:true});addEventListener('resize',update);
 document.getElementById('prev').addEventListener('click',()=>gotoPage(active-1));document.getElementById('next').addEventListener('click',()=>gotoPage(active+1));
-document.addEventListener('click',e=>{const toggle=e.target.closest('[data-lang]');if(toggle)setLanguage(toggle.dataset.lang);const book=e.target.closest('[data-book]');if(book){track.value=book.dataset.book;gotoPage(pages.length-1)}});
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select,button,a')||faqDialog.open)return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();gotoPage(active+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();gotoPage(active-1)}});
 /* The coordinates are hand-annotated against the four approved 1536×1024
    illustrations: [left, top, width, height] in source-image fractions.

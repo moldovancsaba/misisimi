@@ -13,6 +13,14 @@ form.addEventListener('submit', event => {
 });
 form.querySelector('button[type="submit"]').disabled = false;
 
+for (const button of document.querySelectorAll('[data-book]')) {
+  button.addEventListener('click', () => {
+    byId('track').value = button.dataset.book;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    byId('booking').scrollIntoView({ block: 'start', behavior: reducedMotion ? 'instant' : 'smooth' });
+  });
+}
+
 open.addEventListener('click', () => dialog.showModal());
 byId('faqClose').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {

@@ -95,6 +95,14 @@ for (const [language, suffix] of locales) {
     await page.locator('#enquiryPrivacy a').click();
     await expect(page).toHaveURL(new RegExp('/privacy' + suffix + '$'));
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await page.goto('/issue/3' + suffix);
+    const diagnostic = page.locator('#value [data-book]');
+    await diagnostic.evaluate(button => {
+      button.dataset.book = 'Ops Automation';
+    });
+    await diagnostic.click();
+    await expect(page.locator('#track')).toHaveValue('Ops Automation');
+
   });
 
   test(`${language} gamebook preserves progress across locales and restart`, async ({ page }) => {
