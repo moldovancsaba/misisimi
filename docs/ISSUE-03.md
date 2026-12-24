@@ -5,7 +5,10 @@ Release: 2026-12-23. Fictional setting: 2027.
 An original interactive, branching business comic. Eight business dilemmas, three decisions per page, and Money, Time and Trust resource indicators. All 6,561 paths are traversable; five endings are possible. Scores are illustrative, not business forecasts. Misi and Csaba are ordinary advisers, based on the supplied portrait references, using classic ink contours, hatching, and printed halftone artwork. Each chapter provides a real-world dilemma and visible consequence.
 
 ## Issue publication
-The registry in `comic-issues.json` is the source of truth. Add a new issue with a unique number, title, date, destination, cover and languages. `published` entries are sorted newest first (number breaks date ties); the home page shows the latest while `/issue/N` remains stable. `/issues` is generated at build time. Draft/unlisted issues are excluded from the archive and sitemap. The previously requested hidden green edition remains accessible only through its existing `/doomed` route, and the original English and Hungarian editions retain `/en` and `/hu`. Pricing routes are unchanged. Issue 03 is English only.
+
+The publication registry is `comic-issues.json`. Every published locale has a permanent route, compatibility aliases, a 3:2 archive cover and a separate social image. `scripts/generate-publication.mjs` builds both language editions, the shared archive, pricing and the canonical sitemap. Do not edit the generated files in `public/publication/`. Put shared navigation and archive styles in `public/brand/`.
+
+Issue #03 is the latest and is served at the homepage in the preferred supported language. All three issues are published in English and Hungarian. Issue #02 retains noindex. Old archive URLs redirect to the corresponding locale. The diagnostic starts once scope is agreed and the required materials arrive. The form prepares a draft for the visitor to send.
 
 ## Implementation and verification
 Static HTML/CSS and JavaScript modules; no backend or tracking. Progress is kept in localStorage. Test all decision paths using `npm run test:issue3`; test layout on desktop, tablet, portrait and landscape mobile. The release includes the registry, archive generator, route updates, illustrations, reader and automated logic tests. Run `npm run build` on the full repository before deployment. Verify the production routes and pricing links after deployment.
@@ -19,5 +22,5 @@ The draft is an original gamebook with 28 distinct dated story sections, 48 comp
 ## Publication — 2026-12-23
 Approved for the main homepage. The registry marks all three issues as published. Issue 03 is the latest and is served directly at `/` and permanently at `/issue/3`; `/preview/issue/3` remains available with a noindex header. The original Issue 01 remains at `/issue/1`, `/en` and `/hu`, and the green English-only Issue 02 remains at `/issue/2` and `/doomed`. The archive shows all three in newest-first order with the same masthead, issue stamp, artwork, title and read action. Issue 02 retains its previous search-engine exclusion, but is no longer hidden from archive readers. The original service and pricing pages remain intact.
 
-### Bilingual release
+### Bilingual release (historical snapshot)
 Issue 03 and the archive now have complete English and Hungarian editions. The same 28-node graph drives both language versions; section identifiers, dates, choices and resource effects are unchanged. Hungarian visitors to the homepage receive the latest Hungarian edition; English remains at the root and stable issue route. Pricing retains the selected locale on return. Issue 02 remains English-only as originally specified.

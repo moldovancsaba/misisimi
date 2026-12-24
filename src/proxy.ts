@@ -1,58 +1,26 @@
-import { NextResponse, type NextRequest } from 'next/server';
-import { defaultLocale, locales, type Locale } from '@/i18n/config';
+import { NextResponse, type NextRequest } from "next/server";
+import { issueFile, publishedIssues, type PublicationLanguage } from "./i18n/publication";
 
-import registry from '../comic-issues.json';
-
-const latest = registry.filter(issue => issue.status === 'published').sort((a,b) => b.published.localeCompare(a.published) || b.number-a.number)[0];
-
-const supportedLocales = new Set<Locale>(locales);
-
-function normalizeCandidate(value: string): string[] {
-  const trimmed = value.trim().toLowerCase();
-
-  if (!trimmed) {
-    return [];
-  }
-
-  const base = trimmed.split(';', 1)[0];
-  const primary = base.split('-', 1)[0];
-
-  return [base, primary].filter(Boolean);
-}
-
-function detectLocale(headerValue: string | null): Locale {
-  if (!headerValue) {
-    return defaultLocale;
-  }
-
-  for (const token of headerValue.split(',')) {
-    for (const candidate of normalizeCandidate(token)) {
-      if (supportedLocales.has(candidate as Locale)) {
-        return candidate as Locale;
-      }
-    }
-  }
-
-  return defaultLocale;
+function preferredLanguage(header: string | null): PublicationLanguage {
+  const preferred = (header ?? "").split(",").map((entry) => {
+    const [tag, ...params] = entry.trim().toLowerCase().split(";");
+    const quality = params.find((param) => param.trim().startsWith("q="));
+    return { language: tag.split("-")[0], weight: quality ? Number(quality.trim().slice(2)) : 1 };
+  }).filter(({ language, weight }) => (language === "en" || language === "hu") && weight > 0 && weight <= 1)
+    .sort((a, b) => b.weight - a.weight);
+  return preferred[0]?.language === "hu" ? "hu" : "en";
 }
 
 export function proxy(request: NextRequest) {
-  if (request.nextUrl.pathname !== '/') {
-    return NextResponse.next();
-  }
-
-  // The homepage serves the latest published issue directly at / — never a
-  // redirect. The Hungarian file follows the locale convention
-  // (index.html -> hu.html) when the issue is published in Hungarian.
-  const locale = detectLocale(request.headers.get('accept-language'));
+  const language = preferredLanguage(request.headers.get("accept-language"));
+  const latest = publishedIssues.find((issue) => issue.languages.includes(language));
+  if (!latest) return NextResponse.next();
   const url = request.nextUrl.clone();
-  url.pathname = locale === 'hu' && latest?.languages.includes('hu')
-    ? latest.destination.replace('/index.html', '/hu.html')
-    : latest.destination;
-
-  return NextResponse.rewrite(url);
+  url.pathname = issueFile(latest.number, language);
+  const response = NextResponse.rewrite(url);
+  response.headers.append("Vary", "Accept-Language");
+  response.headers.set("Cache-Control", "private, no-store");
+  return response;
 }
 
-export const config = {
-  matcher: ['/'],
-};
+export const config = { matcher: ["/"] };

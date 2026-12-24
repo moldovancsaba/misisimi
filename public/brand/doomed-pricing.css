@@ -1,0 +1,14 @@
+:root{--cyan:#092B19!important;--yellow:#39FF14!important;--red:#006B36!important;--purple:#050D08!important;--paper:#B8D5BD!important}
+body{background:#050D08!important;color:#B8D5BD!important}
+.dots{background-image:radial-gradient(rgba(57,255,20,.16) 1.6px,transparent 1.8px)!important}
+h1{color:#39FF14!important;text-shadow:.05em .05em 0 #050D08!important}
+h1 .l2{color:#B8D5BD!important;text-shadow:.05em .05em 0 #050D08!important}
+.card{background:#092B19!important;color:#B8D5BD!important;border-color:#39FF14!important;box-shadow:10px 10px #000!important}
+.band-name{border-bottom-color:#050D08!important}
+.b2,.b3{color:#39FF14!important}
+.price{color:#39FF14!important}
+.card ul li::before{color:#39FF14!important}
+.note{border-top-color:rgba(57,255,20,.35)!important}
+.payoff{color:#050D08!important}
+.payoff .big{text-shadow:.045em .045em 0 #B8D5BD!important}
+.logo{filter:sepia(.55) hue-rotate(58deg) saturate(1.6)}

@@ -1,70 +1,75 @@
 import type { NextConfig } from "next";
+import { issueFile, publishedIssues, type PublicationLanguage } from "./src/i18n/publication";
+
+const languages: PublicationLanguage[] = ["en", "hu"];
+const editions = publishedIssues.flatMap((issue) =>
+  languages.filter((language) => issue.languages.includes(language)).map((language) => ({
+    ...issue.editions[language], file: issueFile(issue.number, language),
+    indexable: issue.indexable !== false,
+  })),
+);
+
+const noindex = (source: string) => ({
+  source, headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+});
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      { source: "/comic/archive.html", destination: "/issues", permanent: true },
+      { source: "/comic/archive-hu.html", destination: "/issues/hu", permanent: true },
+      { source: "/issues.html", destination: "/issues", permanent: true },
+      { source: "/issues-hu.html", destination: "/issues/hu", permanent: true },
+      { source: "/comic/index.html", destination: "/issue/1", permanent: true },
+      { source: "/comic/hu.html", destination: "/issue/1/hu", permanent: true },
+      { source: "/comic/doomed.html", destination: "/issue/2", permanent: true },
+      { source: "/comic/doomed-hu.html", destination: "/issue/2/hu", permanent: true },
+      { source: "/comic/issue-3/index.html", destination: "/issue/3", permanent: true },
+      { source: "/comic/issue-3/hu.html", destination: "/issue/3/hu", permanent: true },
+      { source: "/comic/issue-3/index-hu.html", destination: "/issue/3/hu", permanent: true },
+      { source: "/pricing.html", destination: "/pricing", permanent: true },
+      { source: "/pricing-doomed.html", destination: "/pricing/doomed", permanent: true },
+      { source: "/pricing-doomed-hu.html", destination: "/pricing/doomed/hu", permanent: true },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [
-        { source: "/", destination: "/comic/issue-3/index.html" },
-        { source: "/en", destination: "/comic/index.html" },
-        { source: "/hu", destination: "/comic/hu.html" },
-        { source: "/preview", destination: "/comic/index.html" },
-        { source: "/preview/hu", destination: "/comic/hu.html" },
-        { source: "/doomed", destination: "/comic/doomed.html" },
-      { source: "/pricing", destination: "/pricing.html" },
-      { source: "/pricing/doomed", destination: "/pricing-doomed.html" },
-      { source: "/doomed/hu", destination: "/comic/doomed-hu.html" },
-      { source: "/pricing/doomed/hu", destination: "/pricing-doomed-hu.html" },
-      { source: "/brand/social-preview-doomed-hu.jpg", destination: "/api/doomed-social-hu" },
-      { source: "/brand/social-preview-pricing-doomed-hu.jpg", destination: "/api/pricing-doomed-social-hu" },
-      { source: "/brand/social-preview-pricing-doomed.jpg", destination: "/api/pricing-doomed-social" },
+        ...editions.flatMap((edition) => [edition.path, ...edition.aliases]
+          .map((source) => ({ source, destination: edition.file }))),
+        { source: "/preview", destination: issueFile(1, "en") },
+        { source: "/preview/hu", destination: issueFile(1, "hu") },
+        { source: "/preview/issue/3", destination: issueFile(3, "en") },
+        { source: "/preview/issue/3/hu", destination: issueFile(3, "hu") },
+        { source: "/issues", destination: "/publication/archive-en.html" },
+        { source: "/issues/hu", destination: "/publication/archive-hu.html" },
+        { source: "/pricing", has: [{ type: "query", key: "lang", value: "hu" }], destination: "/publication/pricing-hu.html" },
+        { source: "/pricing", missing: [{ type: "query", key: "lang", value: "hu" }], destination: "/publication/pricing-en.html" },
+        { source: "/pricing/hu", destination: "/publication/pricing-hu.html" },
+        { source: "/pricing/doomed", destination: "/publication/pricing-doomed-en.html" },
+        { source: "/pricing/doomed/hu", destination: "/publication/pricing-doomed-hu.html" },
+        { source: "/sitemap.xml", destination: "/publication/sitemap.xml" },
+        { source: "/brand/social-preview-doomed-hu.jpg", destination: "/api/doomed-social-hu" },
+        { source: "/brand/social-preview-pricing-doomed-hu.jpg", destination: "/api/pricing-doomed-social-hu" },
+        { source: "/brand/social-preview-pricing-doomed.jpg", destination: "/api/pricing-doomed-social" },
         { source: "/brand/social-preview-doomed.jpg", destination: "/api/doomed-social" },
-      { source: "/brand/social-preview-pricing.jpg", destination: "/api/pricing-social" },
-      { source: "/issue/3", destination: "/comic/issue-3/index.html" },
-      { source: "/issue/3/hu", destination: "/comic/issue-3/hu.html" },
-      { source: "/issue/2", destination: "/comic/doomed.html" },
-      { source: "/issue/2/hu", destination: "/comic/doomed-hu.html" },
-      { source: "/issue/1", destination: "/comic/index.html" },
-      { source: "/issue/1/hu", destination: "/comic/hu.html" },
-      { source: "/issues", destination: "/issues.html" },
-      { source: "/issues/hu", destination: "/issues-hu.html" },
-      { source: "/brand/social-preview-issues.jpg", destination: "/api/issues-social" },
-      { source: "/brand/social-preview-issues-hu.jpg", destination: "/api/issues-social-hu" },
-      { source: "/brand/social-preview-issue-3.jpg", destination: "/api/issue-3-social" },
-      { source: "/brand/social-preview-issue-3-hu.jpg", destination: "/api/issue-3-social-hu" },
-      { source: "/brand/social-preview-hu.jpg", destination: "/api/issue-1-social-hu" },
+        { source: "/brand/social-preview-pricing.jpg", destination: "/api/pricing-social" },
+        { source: "/brand/social-preview-issues.jpg", destination: "/api/issues-social" },
+        { source: "/brand/social-preview-issues-hu.jpg", destination: "/api/issues-social-hu" },
+        { source: "/brand/social-preview-issue-3.jpg", destination: "/api/issue-3-social" },
+        { source: "/brand/social-preview-issue-3-hu.jpg", destination: "/api/issue-3-social-hu" },
+        { source: "/brand/social-preview-hu.jpg", destination: "/api/issue-1-social-hu" },
       ],
     };
   },
   async headers() {
     return [
-      {
-        source: "/preview/:path*",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-      },
-      {
-        source: "/doomed",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-      },
-      {
-        source: "/pricing/doomed",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-      },
-      {
-        source: "/doomed/hu",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-      },
-      {
-        source: "/issue/2",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-      },
-      {
-        source: "/issue/2/hu",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-      },
-      {
-        source: "/pricing/doomed/hu",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-      },
+      noindex("/preview/:path*"),
+      noindex("/publication/:file(.*\\.html)"),
+      noindex("/pricing/doomed"),
+      noindex("/pricing/doomed/hu"),
+      ...editions.filter((edition) => !edition.indexable)
+        .flatMap((edition) => [edition.path, ...edition.aliases].map(noindex)),
     ];
   },
 };

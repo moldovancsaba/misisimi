@@ -1,0 +1,64 @@
+.publication-nav {
+  position: sticky;
+  top: 0;
+  z-index: 51;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 6px max(10px, env(safe-area-inset-left));
+  background: var(--ink, #121212);
+  color: var(--ink, #121212);
+}
+.publication-nav .reader-link,
+.publication-nav .reader-language a,
+.publication-nav .pager button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 5px 8px;
+  border: 2px solid currentColor;
+  background: var(--paper, #fff8e9);
+  color: var(--ink, #121212);
+  text-decoration: none;
+  font: 800 13px/1.1 Arial, sans-serif;
+  white-space: nowrap;
+}
+.publication-nav .reader-link:hover,
+.publication-nav .reader-language a:hover,
+.publication-nav .reader-language [aria-current="page"] {
+  background: var(--yellow, #ffda29);
+}
+.publication-nav a:focus-visible,
+.publication-nav button:focus-visible { outline: 3px solid #29abe2; outline-offset: -4px; }
+.publication-nav .pager,
+.publication-nav .reader-language {
+  display: inline-flex;
+  align-items: center;
+  background: var(--paper, #fff8e9);
+  padding: 0;
+  border: 0;
+  height: auto;
+  transform: none;
+}
+.publication-nav .pager button { font-size: 23px; }
+.publication-nav .pager button:disabled { opacity: .48; }
+.publication-nav .pager output {
+  display: inline-block;
+  min-width: 52px;
+  padding: 0 3px;
+  text-align: center;
+  font: 800 12px Arial, sans-serif;
+}
+.publication-nav .request-link { background: var(--yellow, #ffda29); }
+.book > .page { scroll-margin-top: 56px; }
+#main > #play, #main #booking, #book #booking { scroll-margin-top: 56px; }
+.reader-header.publication-header { position: relative; z-index: 1; }
+@media (max-width: 460px) {
+  .publication-nav { justify-content: center; }
+  .publication-nav .reader-link { font-size: 12px; }
+  .book > .page, #main > #play, #main #booking, #book #booking { scroll-margin-top: 105px; }
+}

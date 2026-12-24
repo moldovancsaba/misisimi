@@ -40,3 +40,9 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ## Comic editions
 
 [Issue 03 and publication methodology](docs/ISSUE-03.md)
+
+## Comic publication
+
+Edit `comic-issues.json` for issue routes, languages, visibility, archive covers and social images. The build generates the English and Hungarian readers, archive, pricing and sitemap through `scripts/generate-publication.mjs`. Archive covers are 3:2 and carry the issue number, approved masthead, title and artwork. Social previews use separate assets.
+
+Reader chrome lives in `public/brand/reader-nav.css`. Link from an issue to pricing with its numeric `from` parameter to preserve the return destination and locale. Keep the diagnostic request copy explicit about when the 48 hours start and how to send the email draft. See [Issue #03 publication notes](docs/ISSUE-03.md).

@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/inject-scroll-fix.mjs && node scripts/generate-comic-locales.mjs && node scripts/generate-comic-archive.mjs && next dev",
-    "build": "node scripts/inject-scroll-fix.mjs && node scripts/generate-comic-locales.mjs && node scripts/generate-comic-archive.mjs && next build",
+    "dev": "node scripts/generate-publication.mjs && next dev",
+    "build": "node scripts/generate-publication.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "gds:sync": "bash scripts/gds-sync-packages.sh",

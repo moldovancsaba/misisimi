@@ -4,8 +4,6 @@
     "title": "Done is better than perfect",
     "status": "published",
     "published": "2026-12-22",
-    "destination": "/comic/index.html",
-    "cover": "/comic/issue-1-cover.webp",
     "description": "The original MISISIMI comic. Practical AI, automation and the 48-hour diagnostic.",
     "languages": [
       "en",
@@ -14,33 +12,68 @@
     "coverTitle": "DONE > PERFECT",
     "titleHu": "A kész jobb, mint a tökéletes",
     "coverTitleHu": "A KÉSZ > A TÖKÉLETES",
-    "descriptionHu": "Az eredeti MISISIMI képregény. Gyakorlatias AI, automatizálás és 48 órás diagnosztika."
+    "descriptionHu": "Az eredeti MISISIMI képregény. Gyakorlatias AI, automatizálás és 48 órás diagnosztika.",
+    "format": "comic",
+    "editions": {
+      "en": {
+        "path": "/issue/1",
+        "aliases": [
+          "/en"
+        ],
+        "cover": "/comic/archive-covers/issue-1-en.webp",
+        "social": "/brand/social-preview.jpg"
+      },
+      "hu": {
+        "path": "/issue/1/hu",
+        "aliases": [
+          "/hu"
+        ],
+        "cover": "/comic/archive-covers/issue-1-hu.webp",
+        "social": "/brand/social-preview-hu.jpg"
+      }
+    }
   },
   {
     "number": 2,
     "title": "Done is better than doomed",
     "status": "published",
     "published": "2026-12-22",
-    "destination": "/comic/doomed.html",
-    "cover": "/comic/issue-1-cover.webp",
-    "description": "An alternate green edition.",
+    "description": "An alternate green edition. Same mission, different universe.",
     "languages": [
-      "en"
+      "en",
+      "hu"
     ],
     "coverTitle": "DONE > DOOMED",
     "theme": "doomed",
     "indexable": false,
-    "titleHu": "A kész jobb, mint az ítéletnap",
-    "coverTitleHu": "A KÉSZ > A VÉGZET",
-    "descriptionHu": "Alternatív zöld különkiadás, kizárólag angol nyelven."
+    "titleHu": "A kész jobb, mint a DOOMED",
+    "coverTitleHu": "A KÉSZ > DOOMED",
+    "descriptionHu": "Alternatív zöld különkiadás. Ugyanaz a küldetés, másik univerzum.",
+    "format": "comic",
+    "editions": {
+      "en": {
+        "path": "/issue/2",
+        "aliases": [
+          "/doomed"
+        ],
+        "cover": "/comic/issue-2-cover-en.webp",
+        "social": "/brand/social-preview-doomed.jpg"
+      },
+      "hu": {
+        "path": "/issue/2/hu",
+        "aliases": [
+          "/doomed/hu"
+        ],
+        "cover": "/comic/issue-2-cover-hu.webp",
+        "social": "/brand/social-preview-doomed-hu.jpg"
+      }
+    }
   },
   {
     "number": 3,
     "title": "The Business of Survival",
     "status": "published",
     "published": "2026-12-23",
-    "destination": "/comic/issue-3/index.html",
-    "cover": "/comic/issue-3/cover.webp",
     "description": "You are the CEO in 2027. Your decisions determine the next day, the consequences and the future of your business.",
     "languages": [
       "en",
@@ -49,6 +82,21 @@
     "coverTitle": "THE BUSINESS OF SURVIVAL",
     "titleHu": "A túlélés üzlete",
     "coverTitleHu": "A TÚLÉLÉS ÜZLETE",
-    "descriptionHu": "2027-ben te vagy a vezérigazgató. A döntéseid határozzák meg a következő napot, a következményeket és a vállalkozás jövőjét."
+    "descriptionHu": "2027-ben te vagy a vezérigazgató. A döntéseid határozzák meg a következő napot, a következményeket és a vállalkozás jövőjét.",
+    "format": "gamebook",
+    "editions": {
+      "en": {
+        "path": "/issue/3",
+        "aliases": [],
+        "cover": "/comic/archive-covers/issue-3-en.webp",
+        "social": "/brand/social-preview-issue-3.jpg"
+      },
+      "hu": {
+        "path": "/issue/3/hu",
+        "aliases": [],
+        "cover": "/comic/archive-covers/issue-3-hu.webp",
+        "social": "/brand/social-preview-issue-3-hu.jpg"
+      }
+    }
   }
 ]
