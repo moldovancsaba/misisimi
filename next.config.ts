@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { issueFile, publishedIssues, type PublicationLanguage } from "./src/i18n/publication";
 
+const retiredLocales = ["af", "es", "fr", "he", "hi", "ka", "pl", "sw", "uz"];
 const languages: PublicationLanguage[] = ["en", "hu"];
 const editions = publishedIssues.flatMap((issue) =>
   languages.filter((language) => issue.languages.includes(language)).map((language) => ({
@@ -16,6 +17,7 @@ const noindex = (source: string) => ({
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      ...retiredLocales.map((source) => ({ source: "/" + source, destination: publishedIssues.find((issue) => issue.languages.includes("en"))?.editions.en.path ?? "/en", permanent: true })),
       { source: "/comic/archive.html", destination: "/issues", permanent: true },
       { source: "/comic/archive-hu.html", destination: "/issues/hu", permanent: true },
       { source: "/issues.html", destination: "/issues", permanent: true },
@@ -48,6 +50,8 @@ const nextConfig: NextConfig = {
         { source: "/pricing/hu", destination: "/publication/pricing-hu.html" },
         { source: "/pricing/doomed", destination: "/publication/pricing-doomed-en.html" },
         { source: "/pricing/doomed/hu", destination: "/publication/pricing-doomed-hu.html" },
+        { source: "/privacy", destination: "/publication/privacy-en.html" },
+        { source: "/privacy/hu", destination: "/publication/privacy-hu.html" },
         { source: "/sitemap.xml", destination: "/publication/sitemap.xml" },
         { source: "/brand/social-preview-doomed-hu.jpg", destination: "/api/doomed-social-hu" },
         { source: "/brand/social-preview-pricing-doomed-hu.jpg", destination: "/api/pricing-doomed-social-hu" },
@@ -64,6 +68,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      { source: "/publication/media/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       noindex("/preview/:path*"),
       noindex("/publication/:file(.*\\.html)"),
       noindex("/pricing/doomed"),

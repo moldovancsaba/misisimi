@@ -1,0 +1,11 @@
+.enquiry-privacy {
+  margin: 0 0 12px;
+  max-width: 62ch;
+  font: 400 14px/1.5 system-ui, sans-serif;
+}
+.enquiry-privacy a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+#bookingForm button[type=submit] { min-height: 44px; }
+#bookingForm button:disabled { opacity: .65; cursor: default; }
+#faqDialog :is(button, summary):focus-visible,
+#bookingForm :is(input, select, textarea, button):focus-visible,
+.enquiry-privacy a:focus-visible { outline: 3px solid #29abe2; outline-offset: 3px; }

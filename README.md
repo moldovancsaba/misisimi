@@ -46,3 +46,13 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 Edit `comic-issues.json` for issue routes, languages, visibility, archive covers and social images. The build generates the English and Hungarian readers, archive, pricing and sitemap through `scripts/generate-publication.mjs`. Archive covers are 3:2 and carry the issue number, approved masthead, title and artwork. Social previews use separate assets.
 
 Reader chrome lives in `public/brand/reader-nav.css`. Link from an issue to pricing with its numeric `from` parameter to preserve the return destination and locale. Keep the diagnostic request copy explicit about when the 48 hours start and how to send the email draft. See [Issue #03 publication notes](docs/ISSUE-03.md).
+
+## Enquiries and release checks
+
+The English and Hungarian editions are maintained at the permanent issue URLs. The earlier Afrikaans, Spanish, French, Hebrew, Hindi, Georgian, Polish, Swahili and Uzbek URLs redirect to the latest English issue.
+
+The diagnostic calculator, prices, enquiry labels, mail draft and FAQ share `public/brand/service-content.mjs`. Update the offer there first. Both language variants link to a privacy notice explaining the email and local story-storage flow. The form prepares a message in the visitor’s own email app.
+
+The publication build extracts repeated embedded artwork and fonts to fingerprinted static files. Generated HTML refers to those shared files. Test the cover and panels after changing an asset.
+
+Run `npm run test:issue3` for the decision graph, then `npx playwright install --with-deps chromium webkit` and `npm run test:release:build` for the production browser checks. The same checks run in GitHub Actions. Playwright’s mobile WebKit profile checks the engine and viewport. Use a physical iPhone and VoiceOver for device and assistive-technology sign-off.

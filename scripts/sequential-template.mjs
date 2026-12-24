@@ -31,14 +31,7 @@ export function prepareSequentialTemplate(source) {
       "faqBtn:'Egyenes válaszok / GYIK',",
       "faqBtn:'Egyenes válaszok / GYIK',pricingBtn:'Árazás',"
     );
-    inject(
-      'that is what we recommend.\']]',
-      'that is what we recommend.\'],[\'What does it cost?\',\'The 48-hour diagnostic is a fixed €750, credited toward your build. Builds start from €2,900 with a fixed quote, and keeping the system running starts at €390 a month. All prices are on the pricing page: misisimi.com/pricing\']]'
-    );
-    inject(
-      'azt javasoljuk.\']]',
-      'azt javasoljuk.\'],[\'Mennyibe kerül?\',\'A 48 órás diagnózis fix 750 €, ami levonódik a megvalósítás árából. A megvalósítás 2 900 €-tól indul fix árajánlattal, az üzemeltetés 390 €/hótól. Minden ár az árazási oldalon: misisimi.com/pricing\']]'
-    );
+
   }
 
   if (!html.includes('id="layout-fixes"')) {

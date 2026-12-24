@@ -9,7 +9,9 @@
     "lint": "eslint",
     "gds:sync": "bash scripts/gds-sync-packages.sh",
     "gds:ci-guard": "node scripts/ci-gds-guard.js",
-    "test:issue3": "node scripts/test-issue-3.mjs"
+    "test:issue3": "node scripts/test-issue-3.mjs",
+    "test:release": "playwright test",
+    "test:release:build": "npm run build && npm run test:release"
   },
   "dependencies": {
     "@gds/core": "file:./packages/gds-core",
@@ -26,6 +28,8 @@
     "react-dom": "19.2.4"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

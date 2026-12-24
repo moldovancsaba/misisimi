@@ -1,5 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import prices from './pricing-copy.mjs';
+import { business, calculator, estimate, formatNumber, formatPrice, pricing as servicePrices, serviceContent } from '../public/brand/service-content.mjs';
 import { prepareSequentialTemplate } from './sequential-template.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -17,13 +19,6 @@ const local = (language, en, hu) => language === 'hu' ? hu : en;
 const url = path => origin + path;
 const archivePath = language => local(language, '/issues', '/issues/hu');
 const pricePath = (language, doomed = false) => '/pricing' + (doomed ? '/doomed' : '') + local(language, '', '/hu');
-const request = language => local(language, 'Request a 48-hour diagnostic', 'Kérj 48 órás diagnosztikát');
-const timing = language => local(language,
-  'The 48 hours start once we agree on the scope and receive the materials we need.',
-  'A 48 óra akkor indul, amikor megállapodtunk a feladat terjedelméről, és megkaptuk a szükséges anyagokat.');
-const draft = language => local(language,
-  'This opens an email draft to hello@misisimi.com. Send it from your email app to submit the request.',
-  'A gomb megnyit egy e-mail-piszkozatot a hello@misisimi.com címre. A megkeresés elküldéséhez küldd el a levelet a levelezőprogramodból.');
 
 const editionPaths = new Set();
 if (!published.length || new Set(registry.map(issue => issue.number)).size !== registry.length) {
@@ -106,12 +101,38 @@ const green = {
   '#15171a':'#092B19', '#171f29':'#092B19',
 };
 
-function diagnosticCopy(html, language) {
-  return html.replace(/BOOK 48H DIAGNOSTIC|Book a diagnostic|48 ÓRÁS DIAGNOSZTIKA|Diagnosztika foglalása/g, match =>
-      /ÓRÁS|foglalása/.test(match) ? request('hu') : request('en'))
-    .replace(/This opens an email draft[^<']+|(?:A gomb megnyit|E-mail-vázlat nyílik)[^<']+/g, text =>
-      text.startsWith('This') ? draft('en') : draft('hu'))
-    .replace(/(<form id="bookingForm">)/, `<p class="note publication-timing">${timing(language)}</p>$1`);
+function diagnosticCopy(html, language, pricingUrl) {
+  const copy = serviceContent(language);
+  const en = serviceContent('en');
+  const hu = serviceContent('hu');
+  const options = copy.tracks.map(({value,label}) => `<option value="${escape(value)}">${escape(label)}</option>`).join('');
+  const faqs = copy.questions.map(([question, answer]) => `<details><summary>${escape(question)}</summary><p>${escape(answer)}</p></details>`).join('');
+  const disclosure = `<p class="note publication-timing">${escape(copy.timing)}</p>
+<p class="enquiry-privacy" id="enquiryPrivacy">${business.operator} · <a href="${copy.privacyPath}">${copy.privacy}</a></p>`;
+  const form = `<form id="bookingForm" aria-describedby="formNote enquiryPrivacy">
+<label class="full"><span>${copy.track}</span><select id="track" name="track">${options}</select></label>
+<label><span>${copy.name}</span><input id="name" name="name" autocomplete="name" required></label>
+<label><span>${copy.email}</span><input id="email" name="email" type="email" autocomplete="email" required></label>
+<label class="full"><span>${copy.problem}</span><textarea id="bottleneck" name="bottleneck" required rows="3"></textarea></label>
+<button type="submit" class="cta full" disabled>${copy.prepare} →</button>
+</form>
+<noscript><p>${copy.noScript} <a href="mailto:${business.email}">${business.email}</a></p></noscript>`;
+  let result = html.replace(/BOOK 48H DIAGNOSTIC|Book a diagnostic|48 ÓRÁS DIAGNOSZTIKA|Diagnosztika foglalása/g, match =>
+      /ÓRÁS|foglalása/.test(match) ? hu.request : en.request)
+    .replace(/<form id="bookingForm">[\s\S]*?<\/form>/, disclosure + form)
+    .replace(/<p class="note" id="formNote"[^>]*>[^<]+<\/p>/, `<p class="note" id="formNote">${escape(copy.draft)}</p>`)
+    .replace('<dialog id="faqDialog">', '<dialog id="faqDialog" aria-labelledby="faq-title">')
+    .replace('<h2 data-i18n="faqHeading">', '<h2 id="faq-title" data-i18n="faqHeading">')
+    .replace('<div id="faqs"></div>',  `<div id="faqs">${faqs}<p><a href="${escape(pricingUrl)}">${local(language,'View pricing','Árazás megtekintése')}</a></p></div>`);
+  for (const [key, config] of Object.entries(calculator)) {
+    if (key === 'weeks') continue;
+    const input = new RegExp(`<input id="value-${key}"[^>]+>`);
+    result = result.replace(input, `<input id="value-${key}" type="range" min="${config.min}" max="${config.max}" step="1" value="${config.initial}">`);
+  }
+  const defaults = estimate(calculator.hours.initial,calculator.cost.initial,calculator.share.initial);
+  return result
+    .replace(/(<output id="saved-hours"[^>]*>)[^<]*/, (_, lead) => lead+formatNumber(language,defaults.annualHours))
+    .replace(/(<span id="saved-amount">)[^<]*/, (_, lead) => lead+formatNumber(language,defaults.annualValue));
 }
 
 const sequential = prepareSequentialTemplate(read('public/comic/index.html'))
@@ -140,13 +161,14 @@ function reader(issue, language) {
     }
     source = source.replace('</body>', '<script type="module" src="/brand/sequential-navigation.mjs"></script></body>');
   }
-  source = diagnosticCopy(source, language);
-  source = source.replace('</body>', '<script type="module" src="/brand/reader-faq.mjs"></script></body>');
+  source = diagnosticCopy(source, language, pricingLink(issue,language));
+  source = source.replace('<script type="module" src="/comic/issue-3/service.mjs"></script>', '')
+    .replace('</body>', '<script type="module" src="/brand/service-controls.mjs"></script></body>');
   const title = `misisimi #${String(issue.number).padStart(2,'0')} · ${titleOf(issue,language)}`;
   return replaceHead(source,language,metadata({
     language,title,description:descriptionOf(issue,language),canonical:edition.path,
     alternates:issueAlternates(issue), social:edition.social,indexable:issue.indexable,
-  }), `${doomed ? '<link rel="stylesheet" href="/brand/doomed-reader.css">' : ''}<link rel="stylesheet" href="/brand/reader-nav.css">`);
+  }), `${doomed ? '<link rel="stylesheet" href="/brand/doomed-reader.css">' : ''}<link rel="stylesheet" href="/brand/reader-nav.css"><link rel="stylesheet" href="/brand/service-shared.css">`);
 }
 
 const archiveAlternates = languages.map(language => [language,archivePath(language)]);
@@ -179,7 +201,7 @@ ${metadata({language,title:`${heading} | misisimi`,description,canonical:archive
 <nav aria-label="${local(language,'Archive navigation','Archívum navigáció')}"><a href="${archivePath(local(language,'hu','en'))}" lang="${local(language,'hu','en')}">${local(language,'Magyarul','In English')}</a><a href="${pricePath(language)}">${local(language,'Pricing','Árazás')}</a></nav></header>
 <section class="hero"><h1>${heading.toUpperCase()}</h1><p>${description}</p></section>
 <main>${cards}</main>
-<footer><span>© 2026 misisimi</span><span><a href="${pricePath(language)}">${local(language,'Pricing','Árazás')}</a> · <a href="mailto:hello@misisimi.com">hello@misisimi.com</a></span></footer>
+<footer><span>© 2026 misisimi</span><span><a href="${pricePath(language)}">${local(language,'Pricing','Árazás')}</a> · <a href="mailto:${business.email}">${business.email}</a> · <a href="${serviceContent(language).privacyPath}">${serviceContent(language).privacy}</a></span></footer>
 </body></html>`;
 }
 
@@ -193,9 +215,17 @@ function pricing(language, doomed) {
     'Fixed-price 48-hour diagnostic, automation builds and monthly support.',
     'Fix díjas, 48 órás diagnosztika, automatizálási projektek és havi támogatás.');
   const social = '/brand/social-preview-pricing' + (doomed ? '-doomed' : '') + local(language,'','-hu') + '.jpg';
+  const copy = serviceContent(language);
+  const amounts = {
+    c1price: formatPrice(language,servicePrices.diagnostic),
+    c2price: local(language,`from ${formatPrice(language,servicePrices.buildFrom)}`,`${formatPrice(language,servicePrices.buildFrom)}-tól`),
+    c3price: local(language,`from ${formatPrice(language,servicePrices.supportFrom)}`,`${formatPrice(language,servicePrices.supportFrom)}-tól`),
+    c1note: local(language,`If you proceed with the build, the ${formatPrice(language,servicePrices.diagnostic)} is credited in full.`,`Ha folytatod a megvalósítással, a teljes ${formatPrice(language,servicePrices.diagnostic)} levonódik az árából.`),
+  };
+  const labels = {...prices[language],...amounts};
   let source = pricingSource
     .replace(/(<([a-z0-9]+)[^<>]*?data-i18n="([^"]+)"[^<>]*>)[\s\S]*?(<\/\2>)/gi,
-      (all,open,tag,key,close)=>prices[language][key] === undefined ? all : open+prices[language][key]+close)
+      (all,open,tag,key,close)=>labels[key] === undefined ? all : open+labels[key]+close)
     .replace(/<div class="lang"[^>]*>[\s\S]*?<\/div>/, `<div class="lang" aria-label="${local(language,'Language','Nyelv')}">${languages.map(code=>`<a class="btn" data-pricing-locale href="${pricePath(code,doomed)}"${code===language?' aria-current="page"':''} hreflang="${code}">${code.toUpperCase()}</a>`).join('')}</div>`)
     .replace(/<a([^>]*?)href="\/en"([^>]*)>/g,(all,start,end)=>{
       const action = end.includes('data-i18n="cta"') ? 'diagnostic' : end.includes('data-i18n="faqLink"') ? 'faq' : 'comic';
@@ -203,8 +233,9 @@ function pricing(language, doomed) {
       return `<a${start}data-issue-return="${action}" href="${defaultReturn}${fragment}"${end}>`;
     })
     .replace(/href="\/pricing"/g, `href="${pricePath(language,doomed)}"`)
-    .replace(/(<a[^>]*data-i18n="cta"[^>]*>)[^<]*(<\/a>)/, `$1${request(language)} →$2`)
-    .replace('<p class="small"', `<p class="small">${timing(language)}</p><p class="small"`);
+    .replace(/(<a[^>]*data-i18n="cta"[^>]*>)[^<]*(<\/a>)/, `$1${escape(copy.request)} →$2`)
+    .replace('<p class="small"', `<p class="small">${escape(copy.timing)}</p><p class="small"`);
+  source = source.replace('</footer>', `<p class="publication-privacy"><a href="${copy.privacyPath}">${copy.privacy}</a></p></footer>`);
   if (doomed) source = source.replace(/perfect\b|tökéletes\b/gi, 'DOOMED');
   const navigation = JSON.stringify({issues:editionsForPricing,default:defaultReturn});
   source = source.replace('</body>', `<script type="application/json" id="pricing-editions">${navigation}</script>
@@ -215,11 +246,59 @@ function pricing(language, doomed) {
   }), `${doomed ? '<link rel="stylesheet" href="/brand/doomed-pricing.css">' : ''}<style>.lang a.btn{min-width:44px;min-height:44px;padding:8px;color:var(--ink);background:var(--paper)}.lang a[aria-current=page]{background:var(--yellow)}</style>`);
 }
 
+function privacyPage(language) {
+  const copy = serviceContent(language);
+  const title = local(language,'Privacy for diagnostic enquiries','A diagnosztikai megkeresések adatkezelése');
+  const contact = `<a href="mailto:${business.email}">${business.email}</a>`;
+  const sections = local(language,[
+    ['Who handles your enquiry', `${business.operator} operates ${business.brand}. For questions about privacy or your enquiry, email ${contact}.`],
+    ['What the form does', 'The form uses your name, work email, diagnostic track and workflow description to open a draft in your email app. Preparing the draft does not submit your answers to the website. Your email provider handles the draft and delivery.'],
+    ['When you send the email', 'We use the details you send to assess and respond to your request and, where relevant, arrange the diagnostic. Please avoid sending passwords, sensitive personal information, or other people’s confidential details.'],
+    ['Website operation', 'The hosting service receives ordinary connection information when it serves a page. Issue #03 stores your story progress in your browser. You can remove that progress with Restart story or by clearing this site’s browser data.'],
+    ['Questions about your data', `To ask about the personal information in your enquiry or to request access, correction or deletion, email ${contact}.`],
+  ],[
+    ['Ki kezeli a megkeresést?', `A ${business.brand} üzemeltetője a ${business.operator} Adatkezelési kérdés vagy megkeresés esetén írj ide: ${contact}.`],
+    ['Hogyan működik az űrlap?', 'Az űrlap a nevedből, munkahelyi e-mail-címedből, a választott témából és a munkafolyamat leírásából e-mail-piszkozatot nyit a levelezőprogramodban. A piszkozat előkészítésekor a válaszok nem kerülnek a weboldal szerverére. A piszkozatot és a kézbesítést a levelezési szolgáltatód kezeli.'],
+    ['Mi történik az e-mail elküldése után?', 'A megadott adatokat a megkeresés értékelésére és megválaszolására, valamint szükség esetén a diagnosztika egyeztetésére használjuk. Kérjük, ne küldj jelszót, különleges személyes adatot vagy mások bizalmas adatait.'],
+    ['A weboldal működése', 'Az oldal betöltésekor a tárhelyszolgáltató a szokásos kapcsolati adatokat kapja meg. A 03. lapszám a történet előrehaladását a böngésződben tárolja. Ezt a történet újraindításával vagy a webhely helyi adatainak törlésével távolíthatod el.'],
+    ['Az adataiddal kapcsolatos kérdések', `A megkeresésben szereplő személyes adataidról, illetve a hozzáférésről, helyesbítésről vagy törlésről ezen a címen érdeklődhetsz: ${contact}.`],
+  ]);
+  const alternates = languages.map(code => [code,serviceContent(code).privacyPath]);
+  return `<!doctype html><html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+${metadata({language,title:`${title} | misisimi`,description:title,canonical:copy.privacyPath,alternates,social:archiveSocial(language)})}
+<link rel="icon" href="/brand/favicon.ico"><link rel="stylesheet" href="/brand/privacy.css"></head>
+<body><main><a href="${latest(language).editions[language].path}">← misisimi</a><h1>${title}</h1>
+${sections.map(([heading,text]) => `<section><h2>${heading}</h2><p>${text}</p></section>`).join('')}
+<a hreflang="${local(language,'hu','en')}" href="${serviceContent(local(language,'hu','en')).privacyPath}">${local(language,'Magyarul','In English')}</a>
+</main></body></html>`;
+}
+
+const media = new URL('media/',output);
+const extensions = {'image/jpeg':'jpg','image/png':'png','image/webp':'webp','font/woff':'woff','font/woff2':'woff2'};
+function externalizeAssets(html) {
+  return html.replace(/data:(image\/(?:jpeg|png|webp)|font\/woff2?);base64,([A-Za-z0-9+/=]+)/g, (_,mime,payload) => {
+    const bytes = Buffer.from(payload,'base64');
+    const digest = createHash('sha256').update(bytes).digest('hex').slice(0,20);
+    const name = `${digest}.${extensions[mime]}`;
+    const path = new URL(name,media);
+    if (!existsSync(path)) writeFileSync(path,bytes);
+    return '/publication/media/' + name;
+  });
+}
+function writePage(name, html) {
+  const document = externalizeAssets(html);
+  const cover = document.match(/--cover-art:url\('([^']+)'\)/)?.[1];
+  const preload = cover ? `<link rel="preload" as="image" href="${cover}" fetchpriority="high">` : '';
+  writeFileSync(new URL(name,output),document.replace('</head>',preload+'</head>'));
+
+}
+
 function sitemap() {
   const entries = [
     ...published.filter(issue => issue.indexable !== false).flatMap(issue =>
       issueAlternates(issue).map(([,path])=>[path,issueAlternates(issue)])),
     ...archiveAlternates.map(([,path])=>[path,archiveAlternates]),
+    ...languages.map(language=>[serviceContent(language).privacyPath,languages.map(code=>[code,serviceContent(code).privacyPath])]),
     ...languages.map(language=>[pricePath(language),languages.map(code=>[code,pricePath(code)])]),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -228,13 +307,14 @@ ${entries.map(([path,alternates])=>`  <url><loc>${url(path)}</loc>${alternates.m
 </urlset>\n`;
 }
 
-mkdirSync(output,{recursive:true});
+mkdirSync(media,{recursive:true});
 for (const issue of published) {
-  for (const language of issue.languages) writeFileSync(new URL(`issue-${issue.number}-${language}.html`,output),reader(issue,language));
+  for (const language of issue.languages) writePage(`issue-${issue.number}-${language}.html`,reader(issue,language));
 }
 for (const language of languages) {
-  writeFileSync(new URL(`archive-${language}.html`,output),archive(language));
-  writeFileSync(new URL(`pricing-${language}.html`,output),pricing(language,false));
-  writeFileSync(new URL(`pricing-doomed-${language}.html`,output),pricing(language,true));
+  writePage(`archive-${language}.html`,archive(language));
+  writePage(`pricing-${language}.html`,pricing(language,false));
+  writePage(`pricing-doomed-${language}.html`,pricing(language,true));
+  writePage(`privacy-${language}.html`,privacyPage(language));
 }
 writeFileSync(new URL('sitemap.xml',output),sitemap());
